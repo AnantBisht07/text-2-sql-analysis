@@ -1,0 +1,7 @@
+[
+  {
+    "question_id": 17,
+    "type": "claude_correction",
+    "learning": "When a question uses words like 'rank', 'number' or 'position', this typically requires a window function like RANK(), ROW_NUMBER(), or DENSE_RANK() rather than just ORDER BY. Always check if ordering needs to be converted to an explicit ranking."
+  }
+]

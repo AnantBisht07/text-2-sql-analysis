@@ -1,0 +1,142 @@
+# Olist E-Commerce Business Review Report
+# Q4 2018 Executive Summary
+# 
+# This report presents key findings from analysis of the Olist Brazilian
+# E-Commerce platform performance from 2016-2018.
+#
+# NOTE: This is a GENERALIZED format that works with any business domain.
+# Value types are generic: numeric, percentage, text, date, comparison, list
+
+report:
+  title: "Olist E-Commerce Quarterly Business Review"
+  subtitle: "Performance Analysis 2016-2018"
+  prepared_for: "Executive Leadership Team"
+  prepared_by: "Business Analytics Department"
+  date: "2024-12-24"
+
+insights:
+  # =====================================================================
+  # EXECUTIVE SUMMARY METRICS (Simple - Single table queries)
+  # =====================================================================
+  
+  - id: "S01"
+    statement: "The platform processed a total of 99,441 orders during the analysis period."
+    expected_value: 99441
+    value_type: "numeric"
+    complexity: "simple"
+    section: "Executive Summary"
+
+  - id: "S02"
+    statement: "We have 96,096 unique customers who have made at least one purchase."
+    expected_value: 96096
+    value_type: "numeric"
+    complexity: "simple"
+    section: "Executive Summary"
+
+  - id: "S03"
+    statement: "The platform hosts 3,095 active sellers."
+    expected_value: 3095
+    value_type: "numeric"
+    complexity: "simple"
+    section: "Executive Summary"
+
+  - id: "S04"
+    statement: "Customer satisfaction remains strong with an average review score of 4.09 out of 5."
+    expected_value: 4.09
+    value_type: "numeric"
+    tolerance: 0.02
+    complexity: "simple"
+    section: "Customer Satisfaction"
+
+  - id: "S05"
+    statement: "96,478 orders have been successfully delivered to customers."
+    expected_value: 96478
+    value_type: "numeric"
+    complexity: "simple"
+    section: "Operations"
+
+  # =====================================================================
+  # REVENUE & SALES INSIGHTS (Medium - 2 table joins)
+  # =====================================================================
+  
+  - id: "M01"
+    statement: "Total revenue including shipping reached 15.42 million during the analysis period."
+    expected_value: 15422461.15
+    value_type: "numeric"
+    tolerance: 0.02
+    complexity: "medium"
+    section: "Revenue"
+
+  - id: "M02"
+    statement: "São Paulo (SP) leads as our top market by customer count."
+    expected_value: "SP"
+    value_type: "text"
+    complexity: "medium"
+    section: "Geographic Analysis"
+
+  - id: "M03"
+    statement: "Credit card is the preferred payment method among our customers."
+    expected_value: "credit_card"
+    value_type: "text"
+    complexity: "medium"
+    section: "Payments"
+
+  - id: "M04"
+    statement: "The average customer spends approximately 160.48 per order."
+    expected_value: 160.48
+    value_type: "numeric"
+    tolerance: 0.05
+    complexity: "medium"
+    section: "Revenue"
+
+  - id: "M05"
+    statement: "Approximately 7,827 orders were delivered after the promised delivery date."
+    expected_value: 7827
+    value_type: "numeric"
+    tolerance: 0.10
+    complexity: "medium"
+    section: "Operations"
+
+  # =====================================================================
+  # ADVANCED ANALYTICS (Complex - 3+ table joins, aggregations)
+  # =====================================================================
+  
+  - id: "C01"
+    statement: "Health & Beauty is our top-performing category generating approximately 1.26 million in revenue."
+    expected_value: 1258681
+    value_type: "numeric"
+    tolerance: 0.05
+    complexity: "complex"
+    section: "Product Performance"
+
+  - id: "C02"
+    statement: "On-time deliveries receive an average rating of 4.3 stars, while late deliveries average only 2.5 stars."
+    expected_value:
+      on_time: 4.3
+      late: 2.5
+    value_type: "comparison"
+    tolerance: 0.15
+    complexity: "complex"
+    section: "Customer Satisfaction"
+
+  - id: "C03"
+    statement: "São Paulo city hosts the highest revenue-generating sellers on our platform."
+    expected_value: "sao paulo"
+    value_type: "text"
+    complexity: "complex"
+    section: "Seller Performance"
+
+  - id: "C04"
+    statement: "Customer retention remains a challenge with only 3.1% of customers making repeat purchases."
+    expected_value: 3.1
+    value_type: "percentage"
+    tolerance: 0.5
+    complexity: "complex"
+    section: "Customer Retention"
+
+  - id: "C05"
+    statement: "November 2017 was our strongest month, recording the highest revenue in 2017."
+    expected_value: "2017-11"
+    value_type: "date"
+    complexity: "complex"
+    section: "Trends"

@@ -1,0 +1,46 @@
+{
+  "table_name": "orders",
+  "table_description": "The 'orders' table stores detailed information about customer orders, including their status, timestamps for key events in the order lifecycle, and associated customer and order identifiers. This table is essential for tracking the progress of orders from purchase to delivery.",
+  "table_columns": [
+    {
+      "name": "order_id",
+      "type": "TEXT",
+      "description": "Unique identifier for each order."
+    },
+    {
+      "name": "customer_id",
+      "type": "TEXT",
+      "description": "Identifier linking the order to a specific customer."
+    },
+    {
+      "name": "order_status",
+      "type": "TEXT",
+      "description": "Current status of the order (e.g., delivered, pending)."
+    },
+    {
+      "name": "order_purchase_timestamp",
+      "type": "TEXT",
+      "description": "Timestamp when the order was placed by the customer."
+    },
+    {
+      "name": "order_approved_at",
+      "type": "TEXT",
+      "description": "Timestamp when the order was approved."
+    },
+    {
+      "name": "order_delivered_carrier_date",
+      "type": "TEXT",
+      "description": "Timestamp when the order was handed over to the carrier for delivery."
+    },
+    {
+      "name": "order_delivered_customer_date",
+      "type": "TEXT",
+      "description": "Timestamp when the order was delivered to the customer."
+    },
+    {
+      "name": "order_estimated_delivery_date",
+      "type": "TEXT",
+      "description": "Estimated date when the order is expected to be delivered."
+    }
+  ]
+}

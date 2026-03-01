@@ -1,0 +1,51 @@
+{
+  "started_at": "2025-12-31T10:29:18.404383",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 3,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 3,
+      "correct": 1,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT COUNT(DISTINCT s.CDSCode) AS schools_count\nFROM bird_california_schools.satscores sat\nJOIN bird_california_schools.schools s ON sat.cds = s.CDSCode\nWHERE sat.AvgScrMath > 400\n    AND s.Virtual ",
+          "pred_time_ms": 7.071733474731445,
+          "gold_time_ms": 19.773483276367188
+        },
+        {
+          "question_id": 11,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT CDSCode, \"School Name\", \n       \"Enrollment (K-12)\", \n       \"Enrollment (Ages 5-17)\",\n       (COALESCE(\"Enrollment (K-12)\", 0) + COALESCE(\"Enrollment (Ages 5-17)\", 0)) AS total_enrollment\nFROM",
+          "pred_time_ms": 6.205558776855469,
+          "gold_time_ms": 64.00275230407715
+        },
+        {
+          "question_id": 12,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT \n    MAX(\n        CASE \n            WHEN f.\"Enrollment (Ages 5-17)\" > 0 THEN f.\"Free Meal Count (Ages 5-17)\"::FLOAT / f.\"Enrollment (Ages 5-17)\"::FLOAT\n            ELSE NULL \n        END\n    ) ",
+          "pred_time_ms": 4.7473907470703125,
+          "gold_time_ms": 4.966974258422852
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.3333333333333333,
+    "correct": 1,
+    "total": 3
+  },
+  "success": true,
+  "completed_at": "2025-12-31T10:32:04.377598"
+}

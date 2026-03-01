@@ -1,0 +1,105 @@
+{
+  "started_at": "2025-12-31T10:58:33.780617",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 10,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 10,
+      "correct": 3,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT COUNT(DISTINCT s.CDSCode) AS school_count\nFROM bird_california_schools.schools s\nJOIN bird_california_schools.satscores st ON s.CDSCode = st.cds\nWHERE st.AvgScrMath > 400 AND s.Virtual = 'F'",
+          "pred_time_ms": 7.6351165771484375,
+          "gold_time_ms": 8.05211067199707
+        },
+        {
+          "question_id": 11,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT cdscode\nFROM bird_california_schools.frpm\nWHERE (COALESCE(\"Enrollment (K-12)\", 0) + COALESCE(\"Enrollment (Ages 5-17)\", 0)) > 500\nORDER BY (COALESCE(\"Enrollment (K-12)\", 0) + COALESCE(\"Enrollmen",
+          "pred_time_ms": 11.65461540222168,
+          "gold_time_ms": 63.840627670288086
+        },
+        {
+          "question_id": 12,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT MAX(\"Free Meal Count (Ages 5-17)\"::float / NULLIF(\"Enrollment (Ages 5-17)\", 0)) AS highest_eligible_free_rate\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.frpm f ON s.c",
+          "pred_time_ms": 4.889488220214844,
+          "gold_time_ms": 3.8957595825195312
+        },
+        {
+          "question_id": 17,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT s.sname AS school_name, sc.charternum, s.AvgScrWrite\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.schools sc ON s.cds = sc.CDSCode\nWHERE s.AvgScrWrite > 499 AND sc.char",
+          "pred_time_ms": 9.620428085327148,
+          "gold_time_ms": 6.743192672729492
+        },
+        {
+          "question_id": 23,
+          "status": "error",
+          "error": "Provider returned error",
+          "correct": false
+        },
+        {
+          "question_id": 24,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT DISTINCT f.\"School Name\" AS school_name\nFROM bird_california_schools.frpm f\nJOIN bird_california_schools.satscores s ON f.cdscode = s.cds\nWHERE (\"Free Meal Count (K-12)\"::float / NULLIF(\"Enroll",
+          "pred_time_ms": 9.428262710571289,
+          "gold_time_ms": 6.510734558105469
+        },
+        {
+          "question_id": 25,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT s.sname AS school_name, s.dname AS district_name, sc.fundingtype, s.avgscrmath\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.schools sc ON s.cds = sc.cdscode\nWHERE LOWER",
+          "pred_time_ms": 5.980253219604492,
+          "gold_time_ms": 16.597747802734375
+        },
+        {
+          "question_id": 26,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT \n  f.\"School Name\" AS school_name,\n  s.street,\n  s.city,\n  s.state,\n  s.zip,\n  f.\"FRPM Count (Ages 5-17)\" AS frpm_count_ages_5_17\nFROM bird_california_schools.frpm f\nJOIN bird_california_school",
+          "pred_time_ms": 12.042999267578125,
+          "gold_time_ms": 10.987520217895508
+        },
+        {
+          "question_id": 27,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT \n  ROUND(AVG(sc.avgscrwrite), 2) AS average_writing_score\nFROM bird_california_schools.schools sch\nJOIN bird_california_schools.satscores sc ON sch.cdscode = sc.cds\nWHERE (\n  (sch.opendate > '1",
+          "pred_time_ms": 22.484540939331055,
+          "gold_time_ms": 55.115699768066406
+        },
+        {
+          "question_id": 28,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "WITH avg_difference AS (\n  SELECT \n    AVG(f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\") AS avg_diff\n  FROM bird_california_schools.frpm f\n  JOIN bird_california_schools.schools s ON f.cdscode =",
+          "pred_time_ms": 48.17318916320801,
+          "gold_time_ms": 44.019460678100586
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.3,
+    "correct": 3,
+    "total": 10
+  },
+  "success": true,
+  "completed_at": "2025-12-31T11:25:53.423236"
+}

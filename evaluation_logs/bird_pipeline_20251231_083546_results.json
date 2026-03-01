@@ -1,0 +1,49 @@
+{
+  "started_at": "2025-12-31T08:29:37.947165",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 3,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 3,
+      "correct": 2,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT COUNT(DISTINCT satscores.cds) AS school_count\nFROM bird_california_schools.satscores\nINNER JOIN bird_california_schools.schools ON satscores.cds = schools.CDSCode\nWHERE satscores.AvgScrMath > 4",
+          "pred_time_ms": 7.302045822143555,
+          "gold_time_ms": 18.125534057617188
+        },
+        {
+          "question_id": 11,
+          "status": "sql_error",
+          "error": "syntax error at or near \"01100170109835\"\nLINE 1: 01100170109835, 01100170112607, 01100170124172, 011001701255...\n        ^",
+          "correct": false
+        },
+        {
+          "question_id": 12,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT MAX(\n  \"Free Meal Count (Ages 5-17)\" / NULLIF(\"Enrollment (Ages 5-17)\", 0)\n) AS highest_eligible_free_rate\nFROM bird_california_schools.frpm f\nINNER JOIN bird_california_schools.satscores s ON ",
+          "pred_time_ms": 5.295515060424805,
+          "gold_time_ms": 3.490924835205078
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.6666666666666666,
+    "correct": 2,
+    "total": 3
+  },
+  "success": true,
+  "completed_at": "2025-12-31T08:35:46.815949"
+}

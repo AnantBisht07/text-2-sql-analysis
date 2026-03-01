@@ -1,0 +1,59 @@
+{
+  "started_at": "2025-12-31T13:57:46.177215",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 5,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 5,
+      "correct": 0,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 11,
+          "status": "sql_error",
+          "error": "syntax error at or near \"only\"\nLINE 1: SELECT only the codes (cdscode)\n               ^",
+          "correct": false
+        },
+        {
+          "question_id": 12,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 17,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT charternum, RANK() OVER (ORDER BY avgscrwrite DESC) as rank\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.schools sc ON s.cds = sc.cdscode\nWHERE avgscrwrite > 499 AND charternum IS NOT NULL\nORDER BY rank",
+          "pred_time_ms": 17.121315002441406,
+          "gold_time_ms": 18.88442039489746
+        },
+        {
+          "question_id": 23,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT sc.school, sc.street\nFROM bird_california_schools.frpm f\nJOIN bird_california_schools.schools sc ON f.cdscode = sc.cdscode\nWHERE COALESCE(f.\"Enrollment (K-12)\", 0) - COALESCE(f.\"Enrollment (Ages 5-17)\", 0) > 30",
+          "pred_time_ms": 150.8011817932129,
+          "gold_time_ms": 161.75222396850586
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.0,
+    "correct": 0,
+    "total": 5
+  },
+  "success": true,
+  "completed_at": "2025-12-31T14:02:32.483571"
+}

@@ -1,0 +1,51 @@
+{
+  "table_name": "ads",
+  "table_description": "The 'ads' table stores detailed information about advertisements, including their associated campaigns, ad sets, and creative elements. It tracks the lifecycle of ads through status updates and timestamps for creation, updates, and synchronization.",
+  "table_columns": [
+    {
+      "name": "ad_id",
+      "type": "VARCHAR(50)",
+      "description": "Unique identifier for each advertisement."
+    },
+    {
+      "name": "adset_id",
+      "type": "VARCHAR(50)",
+      "description": "Identifier for the ad set to which the advertisement belongs."
+    },
+    {
+      "name": "campaign_id",
+      "type": "VARCHAR(50)",
+      "description": "Identifier for the campaign associated with the advertisement."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(500)",
+      "description": "The name or title of the advertisement."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(50)",
+      "description": "Current status of the advertisement (e.g., ACTIVE, PAUSED)."
+    },
+    {
+      "name": "creative_id",
+      "type": "VARCHAR(50)",
+      "description": "Identifier for the creative content used in the advertisement."
+    },
+    {
+      "name": "created_time",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the advertisement was created."
+    },
+    {
+      "name": "updated_time",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the advertisement was last updated."
+    },
+    {
+      "name": "synced_at",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the advertisement data was last synchronized."
+    }
+  ]
+}

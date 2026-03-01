@@ -1,0 +1,34 @@
+insights:
+- complexity: simple
+  expected_value: 99441.0
+  id: operations_001
+  section: Operations Analysis
+  statement: How many orders were placed?
+  value_type: numeric
+- complexity: simple
+  expected_value: 13591643.70001419
+  id: operations_003
+  section: Operations Analysis
+  statement: What is the total revenue generated from orders?
+  value_type: numeric
+- complexity: medium
+  expected_value: 6560211a19b47992c3666cc44a7e94c0
+  id: operations_004
+  section: Operations Analysis
+  statement: Which sellers have the highest number of orders?
+  value_type: text
+- complexity: medium
+  expected_value: pcs
+  id: operations_006
+  section: Operations Analysis
+  statement: Which product categories have the highest shipping costs?
+  value_type: text
+- complexity: medium
+  expected_value: AC
+  id: operations_007
+  section: Operations Analysis
+  statement: How does order status vary by seller location?
+  value_type: text
+report:
+  subtitle: Shipping, fulfillment, logistics
+  title: Operations Analysis Report

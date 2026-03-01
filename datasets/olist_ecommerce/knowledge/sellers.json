@@ -1,0 +1,26 @@
+{
+  "table_name": "sellers",
+  "table_description": "The 'sellers' table stores information about sellers, including their unique identifier, location details such as zip code prefix, city, and state. This table is essential for managing and analyzing seller-related data in the system.",
+  "table_columns": [
+    {
+      "name": "seller_id",
+      "type": "TEXT",
+      "description": "Unique identifier for each seller."
+    },
+    {
+      "name": "seller_zip_code_prefix",
+      "type": "BIGINT",
+      "description": "The prefix of the zip code associated with the seller's location."
+    },
+    {
+      "name": "seller_city",
+      "type": "TEXT",
+      "description": "The city where the seller is located."
+    },
+    {
+      "name": "seller_state",
+      "type": "TEXT",
+      "description": "The state where the seller is located."
+    }
+  ]
+}

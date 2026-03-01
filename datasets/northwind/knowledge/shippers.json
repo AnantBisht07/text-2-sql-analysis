@@ -1,0 +1,21 @@
+{
+  "table_name": "shippers",
+  "table_description": "Table containing 6 rows",
+  "table_columns": [
+    {
+      "name": "shipper_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "company_name",
+      "type": "VARCHAR(40)",
+      "description": ""
+    },
+    {
+      "name": "phone",
+      "type": "VARCHAR(24)",
+      "description": ""
+    }
+  ]
+}

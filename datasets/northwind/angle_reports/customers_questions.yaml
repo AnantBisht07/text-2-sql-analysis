@@ -1,0 +1,22 @@
+insights:
+- complexity: simple
+  expected_value: 91.0
+  id: customers_001
+  section: Customer Analysis
+  statement: How many customers are there?
+  value_type: numeric
+- complexity: simple
+  expected_value: 78.244204877492
+  id: customers_002
+  section: Customer Analysis
+  statement: What is the average freight cost per order?
+  value_type: numeric
+- complexity: complex
+  expected_value: 1996.0
+  id: customers_009
+  section: Customer Analysis
+  statement: What is the customer retention rate by year?
+  value_type: numeric
+report:
+  subtitle: Segments, behavior, retention, demographics
+  title: Customer Analysis Report

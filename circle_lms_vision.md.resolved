@@ -1,0 +1,141 @@
+# Circle LMS Integration Vision (Corrected)
+
+## Architecture Clarification
+
+**Two SEPARATE Systems:**
+
+| System | Purpose | Data Location |
+|--------|---------|---------------|
+| **SQL Agent** | Query structured data | PostgreSQL (local) |
+| **MCP Data Agent** | Access external services | Composio API (external) |
+
+**Circle.so belongs to SQL Agent** - synced from API to PostgreSQL.
+
+---
+
+## Your Context
+
+You have:
+1. **SQL Agent** - Queries local PostgreSQL (Olist, Meta Ads, Northwind)
+2. **MCP Data Agent** - Accesses Gmail/Slack via Composio (LEAVE THIS ALONE)
+
+You want:
+- Add **Circle.so LMS** as data source for **SQL Agent**
+- Sync Circle data → PostgreSQL
+- Query with SQL just like Olist or Meta Ads
+
+---
+
+## Data Flow
+
+```
+Circle.so Cloud API
+       │
+       │ SYNC (scheduled/on-demand)
+       ▼
+PostgreSQL (circle_lms schema)
+  ├── circle_lms.members
+  ├── circle_lms.courses
+  ├── circle_lms.lessons
+  └── circle_lms.course_progress
+       │
+       │ SQL QUERY
+       ▼
+SQL Agent → Validate → Save to RAG
+```
+
+---
+
+## What We're Building
+
+### For SQL Agent (NOT MCP):
+
+| Component | Description |
+|-----------|-------------|
+| `datasets/circle_lms/create_schema.py` | Create PostgreSQL tables |
+| `datasets/circle_lms/loader.py` | Sync Circle API → PostgreSQL |
+| `datasets/circle_lms/semantic_model.py` | Define tables for SQL Agent |
+| [datasets/registry.py](file:///c:/Users/p/Downloads/text-2-sql_openanalyst-main/text-2-sql_openanalyst-main/datasets/registry.py) | Add CIRCLE_LMS config |
+
+### NOT Touching:
+- [tools/compose_io_toolkit.py](file:///c:/Users/p/Downloads/text-2-sql_openanalyst-main/text-2-sql_openanalyst-main/tools/compose_io_toolkit.py) (MCP Agent)
+- [agents/mcp_data_agent.py](file:///c:/Users/p/Downloads/text-2-sql_openanalyst-main/text-2-sql_openanalyst-main/agents/mcp_data_agent.py) (MCP Agent)
+
+---
+
+## PostgreSQL Schema
+
+```sql
+CREATE SCHEMA IF NOT EXISTS circle_lms;
+
+-- Students/Members
+CREATE TABLE circle_lms.members (
+    id VARCHAR(50) PRIMARY KEY,
+    email VARCHAR(255),
+    name VARCHAR(255),
+    joined_at TIMESTAMP,
+    last_seen_at TIMESTAMP,
+    status VARCHAR(50)
+);
+
+-- Courses
+CREATE TABLE circle_lms.courses (
+    id VARCHAR(50) PRIMARY KEY,
+    name VARCHAR(255),
+    description TEXT,
+    status VARCHAR(50),
+    created_at TIMESTAMP
+);
+
+-- Course Progress
+CREATE TABLE circle_lms.course_progress (
+    member_id VARCHAR(50),
+    course_id VARCHAR(50),
+    lessons_completed INTEGER,
+    total_lessons INTEGER,
+    progress_percent DECIMAL(5,2),
+    completed_at TIMESTAMP
+);
+```
+
+---
+
+## Sample SQL Queries
+
+After sync, SQL Agent can answer:
+
+| Question | SQL |
+|----------|-----|
+| "How many students?" | `SELECT COUNT(*) FROM circle_lms.members` |
+| "Who completed Course X?" | `SELECT m.* FROM circle_lms.members m JOIN circle_lms.course_progress cp ON m.id = cp.member_id WHERE cp.progress_percent = 100` |
+| "Average completion rate?" | `SELECT AVG(progress_percent) FROM circle_lms.course_progress` |
+
+---
+
+## Implementation Steps
+
+1. **Create Schema** - `datasets/circle_lms/create_schema.py`
+2. **Create Loader** - `datasets/circle_lms/loader.py` (Circle API → PostgreSQL)
+3. **Create Semantic Model** - For SQL Agent to understand tables
+4. **Register Dataset** - Add to [datasets/registry.py](file:///c:/Users/p/Downloads/text-2-sql_openanalyst-main/text-2-sql_openanalyst-main/datasets/registry.py)
+5. **Populate KB** - Add sample Circle queries to knowledge base
+6. **Test** - Ask SQL Agent Circle questions
+
+---
+
+## Environment Variables
+
+```env
+CIRCLE_API_TOKEN=your_token
+CIRCLE_COMMUNITY_URL=https://yourcommunity.circle.so
+```
+
+---
+
+## Next Steps
+
+Provide:
+1. Circle API Token
+2. Circle Community URL
+
+I'll create the schema and sync scripts.

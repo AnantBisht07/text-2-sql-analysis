@@ -1,0 +1,56 @@
+{
+  "started_at": "2025-12-31T14:12:54.535778",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 5,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 5,
+      "correct": 0,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 11,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 12,
+          "status": "sql_error",
+          "error": "syntax error at or near \">\"\nLINE 12: </function_calls>\n                         ^",
+          "correct": false
+        },
+        {
+          "question_id": 17,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT s.sname as school_name, s.avgscrwrite as writing_score, sc.charternum as charter_number,\n       RANK() OVER (ORDER BY s.avgscrwrite DESC) as ranking\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.schools sc ON s.cds = sc.cdscode\nWHERE s.avgscrwrite > 499 AND sc.charternum IS NOT NULL\nORDER BY s.avgscrwrite DESC",
+          "pred_time_ms": 18.912076950073242,
+          "gold_time_ms": 16.691207885742188
+        },
+        {
+          "question_id": 23,
+          "status": "no_sql",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.0,
+    "correct": 0,
+    "total": 5
+  },
+  "success": true,
+  "completed_at": "2025-12-31T14:19:06.994391"
+}

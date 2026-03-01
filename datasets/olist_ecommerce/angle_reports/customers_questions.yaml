@@ -1,0 +1,66 @@
+insights:
+- complexity: simple
+  expected_value: 96096.0
+  id: customers_001
+  section: Customer Analysis
+  statement: How many unique customers have placed orders?
+  value_type: numeric
+- complexity: simple
+  expected_value: 4.08642062404257
+  id: customers_002
+  section: Customer Analysis
+  statement: What is the average review score across all orders?
+  value_type: numeric
+- complexity: simple
+  expected_value: 15540.0
+  id: customers_003
+  section: Customer Analysis
+  statement: How many orders were delivered to customers in São Paulo?
+  value_type: numeric
+- complexity: medium
+  expected_value: sao paulo
+  id: customers_004
+  section: Customer Analysis
+  statement: Which customer city has the highest number of orders?
+  value_type: text
+- complexity: medium
+  expected_value: delivered
+  id: customers_005
+  section: Customer Analysis
+  statement: What is the distribution of order statuses?
+  value_type: text
+- complexity: medium
+  expected_value: AP
+  id: customers_006
+  section: Customer Analysis
+  statement: How does the average review score vary by customer state?
+  value_type: text
+- complexity: medium
+  expected_value: 41.29746835443038
+  id: customers_007
+  section: Customer Analysis
+  statement: What percentage of orders have review comments?
+  value_type: numeric
+- complexity: complex
+  expected_value: 4e65032f1f574189fb793bac5a867bbc
+  id: customers_008
+  section: Customer Analysis
+  statement: Which customers have the highest average review scores and at least 5
+    orders?
+  value_type: text
+- complexity: complex
+  expected_value: '2016-09-01 00:00:00'
+  id: customers_009
+  section: Customer Analysis
+  statement: What is the monthly trend in order volume and average review score?
+  value_type: text
+- complexity: complex
+  expected_value: 35ecdf6858edc6427223b64804cf028e
+  id: customers_010
+  section: Customer Analysis
+  statement: Which customers have shown the most improvement in their review scores
+    over time?
+  value_type: text
+report:
+  subtitle: Segments, behavior, retention, demographics
+  title: Customer Analysis Report

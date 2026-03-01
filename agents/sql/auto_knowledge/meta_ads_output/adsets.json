@@ -1,0 +1,71 @@
+{
+  "table_name": "adsets",
+  "table_description": "The 'adsets' table stores information about advertising sets, which are groups of ads within a campaign that share the same budget, schedule, targeting, and optimization settings. It tracks the performance and configuration details of these ad sets, including their status, budget, and targeting parameters. This table is essential for managing and analyzing ad performance across different campaigns.",
+  "table_columns": [
+    {
+      "name": "adset_id",
+      "type": "VARCHAR(50)",
+      "description": "Unique identifier for the ad set."
+    },
+    {
+      "name": "campaign_id",
+      "type": "VARCHAR(50)",
+      "description": "Identifier of the campaign to which the ad set belongs."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(500)",
+      "description": "The name of the ad set, often descriptive of its targeting or purpose."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(50)",
+      "description": "Current status of the ad set (e.g., PAUSED, ACTIVE)."
+    },
+    {
+      "name": "bid_amount",
+      "type": "NUMERIC(15, 2)",
+      "description": "The bid amount set for the ad set, in currency units."
+    },
+    {
+      "name": "billing_event",
+      "type": "VARCHAR(50)",
+      "description": "The event that triggers billing (e.g., IMPRESSIONS, CLICKS)."
+    },
+    {
+      "name": "optimization_goal",
+      "type": "VARCHAR(100)",
+      "description": "The goal the ad set is optimized for (e.g., LEAD_GENERATION)."
+    },
+    {
+      "name": "daily_budget",
+      "type": "NUMERIC(15, 2)",
+      "description": "The daily budget allocated to the ad set."
+    },
+    {
+      "name": "lifetime_budget",
+      "type": "NUMERIC(15, 2)",
+      "description": "The total budget allocated for the lifetime of the ad set."
+    },
+    {
+      "name": "targeting",
+      "type": "JSONB",
+      "description": "JSON object containing targeting parameters for the ad set."
+    },
+    {
+      "name": "created_time",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the ad set was created."
+    },
+    {
+      "name": "updated_time",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the ad set was last updated."
+    },
+    {
+      "name": "synced_at",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the ad set data was last synced with the source."
+    }
+  ]
+}

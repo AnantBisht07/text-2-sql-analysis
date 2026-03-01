@@ -1,0 +1,16 @@
+{
+  "table_name": "region",
+  "table_description": "Table containing 4 rows",
+  "table_columns": [
+    {
+      "name": "region_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "region_description",
+      "type": "VARCHAR(60)",
+      "description": ""
+    }
+  ]
+}

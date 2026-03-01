@@ -1,0 +1,251 @@
+{
+  "table_name": "schools",
+  "table_description": "The 'schools' table stores comprehensive information about educational institutions, including their location, administrative details, operational status, and characteristics such as charter status and magnet programs. It serves as a directory for schools with data useful for educational administration, planning, and analysis.",
+  "table_columns": [
+    {
+      "name": "cdscode",
+      "type": "TEXT",
+      "description": "Unique identifier code for the school"
+    },
+    {
+      "name": "ncesdist",
+      "type": "TEXT",
+      "description": "National Center for Education Statistics (NCES) district identifier"
+    },
+    {
+      "name": "ncesschool",
+      "type": "TEXT",
+      "description": "NCES school identifier"
+    },
+    {
+      "name": "statustype",
+      "type": "TEXT",
+      "description": "Operational status of the school (e.g., Active, Closed)"
+    },
+    {
+      "name": "county",
+      "type": "TEXT",
+      "description": "County where the school is located"
+    },
+    {
+      "name": "district",
+      "type": "TEXT",
+      "description": "Name of the school district"
+    },
+    {
+      "name": "school",
+      "type": "TEXT",
+      "description": "Name of the school"
+    },
+    {
+      "name": "street",
+      "type": "TEXT",
+      "description": "Physical street address of the school"
+    },
+    {
+      "name": "streetabr",
+      "type": "TEXT",
+      "description": "Abbreviated street address"
+    },
+    {
+      "name": "city",
+      "type": "TEXT",
+      "description": "City where the school is located"
+    },
+    {
+      "name": "zip",
+      "type": "TEXT",
+      "description": "Zip code of the school's location"
+    },
+    {
+      "name": "state",
+      "type": "TEXT",
+      "description": "State where the school is located"
+    },
+    {
+      "name": "mailstreet",
+      "type": "TEXT",
+      "description": "Mailing street address"
+    },
+    {
+      "name": "mailstrabr",
+      "type": "TEXT",
+      "description": "Abbreviated mailing street address"
+    },
+    {
+      "name": "mailcity",
+      "type": "TEXT",
+      "description": "Mailing city"
+    },
+    {
+      "name": "mailzip",
+      "type": "TEXT",
+      "description": "Mailing zip code"
+    },
+    {
+      "name": "mailstate",
+      "type": "TEXT",
+      "description": "Mailing state"
+    },
+    {
+      "name": "phone",
+      "type": "TEXT",
+      "description": "Contact phone number"
+    },
+    {
+      "name": "ext",
+      "type": "TEXT",
+      "description": "Phone extension"
+    },
+    {
+      "name": "website",
+      "type": "TEXT",
+      "description": "School's website URL"
+    },
+    {
+      "name": "opendate",
+      "type": "DATE",
+      "description": "Date the school opened"
+    },
+    {
+      "name": "closeddate",
+      "type": "DATE",
+      "description": "Date the school closed"
+    },
+    {
+      "name": "charter",
+      "type": "BIGINT",
+      "description": "Indicates if the school is a charter school (1) or not (0)"
+    },
+    {
+      "name": "charternum",
+      "type": "TEXT",
+      "description": "Charter school number"
+    },
+    {
+      "name": "fundingtype",
+      "type": "TEXT",
+      "description": "Type of funding the school receives"
+    },
+    {
+      "name": "doc",
+      "type": "TEXT",
+      "description": "District of choice code"
+    },
+    {
+      "name": "doctype",
+      "type": "TEXT",
+      "description": "Type of district (e.g., County Office of Education)"
+    },
+    {
+      "name": "soc",
+      "type": "TEXT",
+      "description": "School of choice code"
+    },
+    {
+      "name": "soctype",
+      "type": "TEXT",
+      "description": "Type of school (e.g., K-12 Schools, High Schools)"
+    },
+    {
+      "name": "edopscode",
+      "type": "TEXT",
+      "description": "Educational option program code"
+    },
+    {
+      "name": "edopsname",
+      "type": "TEXT",
+      "description": "Educational option program name"
+    },
+    {
+      "name": "eilcode",
+      "type": "TEXT",
+      "description": "Educational institution level code"
+    },
+    {
+      "name": "eilname",
+      "type": "TEXT",
+      "description": "Educational institution level name"
+    },
+    {
+      "name": "gsoffered",
+      "type": "TEXT",
+      "description": "Grade levels offered"
+    },
+    {
+      "name": "gsserved",
+      "type": "TEXT",
+      "description": "Grade levels served"
+    },
+    {
+      "name": "virtual",
+      "type": "TEXT",
+      "description": "Indicates if the school offers virtual learning"
+    },
+    {
+      "name": "magnet",
+      "type": "BIGINT",
+      "description": "Indicates if the school is a magnet school (1) or not (0)"
+    },
+    {
+      "name": "latitude",
+      "type": "REAL",
+      "description": "Geographic latitude of the school"
+    },
+    {
+      "name": "longitude",
+      "type": "REAL",
+      "description": "Geographic longitude of the school"
+    },
+    {
+      "name": "admfname1",
+      "type": "TEXT",
+      "description": "First name of the first administrator"
+    },
+    {
+      "name": "admlname1",
+      "type": "TEXT",
+      "description": "Last name of the first administrator"
+    },
+    {
+      "name": "admemail1",
+      "type": "TEXT",
+      "description": "Email address of the first administrator"
+    },
+    {
+      "name": "admfname2",
+      "type": "TEXT",
+      "description": "First name of the second administrator"
+    },
+    {
+      "name": "admlname2",
+      "type": "TEXT",
+      "description": "Last name of the second administrator"
+    },
+    {
+      "name": "admemail2",
+      "type": "TEXT",
+      "description": "Email address of the second administrator"
+    },
+    {
+      "name": "admfname3",
+      "type": "TEXT",
+      "description": "First name of the third administrator"
+    },
+    {
+      "name": "admlname3",
+      "type": "TEXT",
+      "description": "Last name of the third administrator"
+    },
+    {
+      "name": "admemail3",
+      "type": "TEXT",
+      "description": "Email address of the third administrator"
+    },
+    {
+      "name": "lastupdate",
+      "type": "DATE",
+      "description": "Date when the record was last updated"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+# Fix for RAG Conflict with Virtual Tables
+# Apply this change to agents/sql/sql_agent.py
+
+## Change 1: Update Workflow Instructions (Line 211-215)
+
+BEFORE:
+```python
+**STEP 2A: For PostgreSQL Queries (E-commerce data)**
+1. Identify the tables required using the semantic model.
+2. ALWAYS call `search_knowledge_base` before writing any SQL.
+   - This step is mandatory.
+   - Retrieve table metadata, rules, constraints, and sample queries.
+```
+
+AFTER:
+```python
+**STEP 2A: For PostgreSQL Queries (NOT virtual tables)**
+1. Identify the tables required using the semantic model.
+2. IF this is a PostgreSQL query (NOT emails/Slack):
+   - Call `search_knowledge_base` to find similar queries
+   - Retrieve table metadata, rules, constraints, and sample queries
+   - If query mentions emails/Slack → SKIP KB search → Use Step 2B instead
+   - Virtual tables are NOT in knowledge base!
+```
+
+---
+
+## Change 2: Add Check Before KB Search
+
+Add this BEFORE line 211:
+
+```python
+**DECISION POINT: Which workflow?**
+
+CHECK QUERY TYPE FIRST:
+1. Contains "email", "inbox", "gmail", "sent", "unread"? → STEP 2B (Virtual Tables)
+2. Contains "slack", "message", "channel"? → STEP 2B (Virtual Tables)
+3. Otherwise? → STEP 2A (PostgreSQL + KB Search)
+
+⚠️ IMPORTANT: Do NOT search knowledge_base for virtual table queries!
+   Virtual tables (gmail_emails, slack_messages) are NOT in the knowledge base.
+   The KB only contains Northwind/PostgreSQL query patterns.
+```
+
+---
+
+## Change 3: Re-enable RAG Search (Line 445)
+
+BEFORE:
+```python
+search_knowledge=False,  # Changed from True to False
+```
+
+AFTER:
+```python
+search_knowledge=True,  # Re-enabled with conditional logic above
+```
+
+---
+
+## Test After Fix
+
+### Test 1: Email Query (Should Use Virtual Table)
+```
+Input: "Show me unread emails"
+Expected: Agent checks keywords → Detects "email" → Skips KB → Uses gmail_emails
+```
+
+### Test 2: Northwind Query (Should Use KB)
+```
+Input: "Show customers from Germany"
+Expected: Agent checks keywords → No virtual table keywords → Searches KB → Uses patterns
+```
+
+---
+
+## Files Changed
+
+- `agents/sql/sql_agent.py` (3 changes)
+  - Line ~205: Add decision point
+  - Line ~213: Update mandatory KB search to conditional
+  - Line 445: Re-enable search_knowledge=True

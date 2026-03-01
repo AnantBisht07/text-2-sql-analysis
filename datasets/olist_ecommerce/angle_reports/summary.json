@@ -1,0 +1,58 @@
+{
+  "schema": "olist_ecommerce",
+  "generated_at": "2026-01-16T12:24:56.695822",
+  "angles": [
+    {
+      "id": "sales",
+      "name": "Sales Analysis",
+      "description": "Revenue, orders, and product performance analysis",
+      "tables": [
+        "orders",
+        "order_items",
+        "products",
+        "order_payments"
+      ],
+      "report_file": "sales_questions.yaml"
+    },
+    {
+      "id": "customers",
+      "name": "Customer Analysis",
+      "description": "Segments, behavior, retention, demographics",
+      "tables": [
+        "customers",
+        "orders",
+        "order_reviews"
+      ],
+      "report_file": "customers_questions.yaml"
+    },
+    {
+      "id": "products",
+      "name": "Product Analysis",
+      "description": "Categories, performance, lifecycle",
+      "tables": [
+        "products",
+        "order_items",
+        "product_category_translation"
+      ],
+      "report_file": "products_questions.yaml"
+    },
+    {
+      "id": "operations",
+      "name": "Operations Analysis",
+      "description": "Shipping, fulfillment, logistics",
+      "tables": [
+        "orders",
+        "order_items",
+        "sellers",
+        "geolocation"
+      ],
+      "report_file": "operations_questions.yaml"
+    }
+  ],
+  "reports": [
+    "datasets/olist_ecommerce/angle_reports/sales_questions.yaml",
+    "datasets/olist_ecommerce/angle_reports/customers_questions.yaml",
+    "datasets/olist_ecommerce/angle_reports/products_questions.yaml",
+    "datasets/olist_ecommerce/angle_reports/operations_questions.yaml"
+  ]
+}

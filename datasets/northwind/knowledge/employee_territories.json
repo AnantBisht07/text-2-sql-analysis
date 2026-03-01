@@ -1,0 +1,16 @@
+{
+  "table_name": "employee_territories",
+  "table_description": "Table containing 49 rows",
+  "table_columns": [
+    {
+      "name": "employee_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "territory_id",
+      "type": "VARCHAR(20)",
+      "description": ""
+    }
+  ]
+}

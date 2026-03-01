@@ -1,0 +1,60 @@
+{
+  "schema": "northwind",
+  "generated_at": "2025-12-27T07:22:52.426768",
+  "angles": [
+    {
+      "id": "sales",
+      "name": "Sales Analysis",
+      "description": "Revenue, orders, and product performance analysis",
+      "tables": [
+        "orders",
+        "order_details",
+        "products",
+        "customers"
+      ],
+      "report_file": "sales_questions.yaml"
+    },
+    {
+      "id": "customers",
+      "name": "Customer Analysis",
+      "description": "Segments, behavior, retention, demographics",
+      "tables": [
+        "customers",
+        "orders",
+        "customer_demographics",
+        "customer_customer_demo"
+      ],
+      "report_file": "customers_questions.yaml"
+    },
+    {
+      "id": "products",
+      "name": "Product Analysis",
+      "description": "Categories, performance, lifecycle",
+      "tables": [
+        "products",
+        "categories",
+        "order_details",
+        "suppliers"
+      ],
+      "report_file": "products_questions.yaml"
+    },
+    {
+      "id": "employees",
+      "name": "Employee Analysis",
+      "description": "Performance, workload, territories, hierarchy",
+      "tables": [
+        "employees",
+        "employee_territories",
+        "territories",
+        "orders"
+      ],
+      "report_file": "employees_questions.yaml"
+    }
+  ],
+  "reports": [
+    "datasets/northwind/angle_reports/sales_questions.yaml",
+    "datasets/northwind/angle_reports/customers_questions.yaml",
+    "datasets/northwind/angle_reports/products_questions.yaml",
+    "datasets/northwind/angle_reports/employees_questions.yaml"
+  ]
+}

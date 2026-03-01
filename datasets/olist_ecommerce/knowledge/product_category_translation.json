@@ -1,0 +1,16 @@
+{
+  "table_name": "product_category_translation",
+  "table_description": "The product_category_translation table stores mappings between product category names in their original language and their corresponding English translations. This table is essential for businesses that need to manage and display product categories in multiple languages.",
+  "table_columns": [
+    {
+      "name": "product_category_name",
+      "type": "TEXT",
+      "description": "The original name of the product category, typically in a non-English language."
+    },
+    {
+      "name": "product_category_name_english",
+      "type": "TEXT",
+      "description": "The English translation of the product category name."
+    }
+  ]
+}

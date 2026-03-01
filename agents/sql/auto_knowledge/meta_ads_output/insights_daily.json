@@ -1,0 +1,101 @@
+{
+  "table_name": "insights_daily",
+  "table_description": "The insights_daily table stores daily performance metrics for advertising campaigns, including impressions, clicks, spend, and various conversion-related data. It tracks key performance indicators (KPIs) such as CTR, CPC, CPM, and CPP, along with detailed actions taken by users.",
+  "table_columns": [
+    {
+      "name": "id",
+      "type": "INTEGER",
+      "description": "Unique identifier for each record in the table."
+    },
+    {
+      "name": "campaign_id",
+      "type": "VARCHAR(50)",
+      "description": "Identifier for the advertising campaign."
+    },
+    {
+      "name": "adset_id",
+      "type": "VARCHAR(50)",
+      "description": "Identifier for the ad set within the campaign."
+    },
+    {
+      "name": "ad_id",
+      "type": "VARCHAR(50)",
+      "description": "Identifier for the specific ad within the ad set."
+    },
+    {
+      "name": "date_start",
+      "type": "DATE",
+      "description": "The start date of the performance data."
+    },
+    {
+      "name": "date_stop",
+      "type": "DATE",
+      "description": "The end date of the performance data."
+    },
+    {
+      "name": "impressions",
+      "type": "BIGINT",
+      "description": "Total number of times the ad was displayed."
+    },
+    {
+      "name": "clicks",
+      "type": "BIGINT",
+      "description": "Total number of clicks on the ad."
+    },
+    {
+      "name": "spend",
+      "type": "NUMERIC(15, 4)",
+      "description": "Total amount spent on the ad."
+    },
+    {
+      "name": "reach",
+      "type": "BIGINT",
+      "description": "Total number of unique users who saw the ad."
+    },
+    {
+      "name": "frequency",
+      "type": "NUMERIC(10, 4)",
+      "description": "Average number of times each user saw the ad."
+    },
+    {
+      "name": "ctr",
+      "type": "NUMERIC(10, 6)",
+      "description": "Click-through rate, calculated as clicks divided by impressions."
+    },
+    {
+      "name": "cpc",
+      "type": "NUMERIC(10, 4)",
+      "description": "Cost per click, calculated as spend divided by clicks."
+    },
+    {
+      "name": "cpm",
+      "type": "NUMERIC(10, 4)",
+      "description": "Cost per thousand impressions, calculated as spend divided by impressions multiplied by 1000."
+    },
+    {
+      "name": "cpp",
+      "type": "NUMERIC(10, 4)",
+      "description": "Cost per purchase, calculated as spend divided by conversions."
+    },
+    {
+      "name": "conversions",
+      "type": "INTEGER",
+      "description": "Total number of conversions resulting from the ad."
+    },
+    {
+      "name": "cost_per_conversion",
+      "type": "NUMERIC(10, 4)",
+      "description": "Cost per conversion, calculated as spend divided by conversions."
+    },
+    {
+      "name": "actions",
+      "type": "JSONB",
+      "description": "JSONB object containing detailed actions taken by users, such as link clicks, page engagements, and conversions."
+    },
+    {
+      "name": "synced_at",
+      "type": "TIMESTAMP",
+      "description": "Timestamp indicating when the data was last synchronized."
+    }
+  ]
+}

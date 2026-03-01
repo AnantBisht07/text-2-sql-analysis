@@ -1,0 +1,245 @@
+[
+  {
+    "test": "Initialize Rate Limiter",
+    "status": "PASS",
+    "message": "Rate limiter created",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.583831"
+  },
+  {
+    "test": "User Limit - Allow Requests",
+    "status": "PASS",
+    "message": "Allowed 5/5 requests",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.583990"
+  },
+  {
+    "test": "User Limit - Block After Limit",
+    "status": "FAIL",
+    "message": "Should block but allowed=True",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.584044"
+  },
+  {
+    "test": "Error Response Creation",
+    "status": "PASS",
+    "message": "Error response formatted correctly",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.591071"
+  },
+  {
+    "test": "Structured Logger",
+    "status": "PASS",
+    "message": "All log methods work",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.591338"
+  },
+  {
+    "test": "Initialize Metrics Collector",
+    "status": "PASS",
+    "message": "Collector created",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.597715"
+  },
+  {
+    "test": "Record Requests",
+    "status": "PASS",
+    "message": "Recorded 10 requests",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.597737"
+  },
+  {
+    "test": "Record Errors",
+    "status": "PASS",
+    "message": "Recorded 3 errors",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.597745"
+  },
+  {
+    "test": "Cache Hit Rate",
+    "status": "PASS",
+    "message": "Hit rate: 66.67%",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.597756"
+  },
+  {
+    "test": "MCP Call Stats",
+    "status": "PASS",
+    "message": "",
+    "details": {
+      "total_calls": 3,
+      "avg_duration_ms": 250.3,
+      "success_rate": 66.67,
+      "by_action": {
+        "GMAIL_FETCH": {
+          "count": 2,
+          "success_rate": 50.0,
+          "avg_duration_ms": 285.3
+        },
+        "SLACK_SEND": {
+          "count": 1,
+          "success_rate": 100.0,
+          "avg_duration_ms": 180.3
+        }
+      }
+    },
+    "timestamp": "2026-01-28T07:22:28.597784"
+  },
+  {
+    "test": "Average Duration",
+    "status": "PASS",
+    "message": "Avg: 146.15ms",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.597790"
+  },
+  {
+    "test": "Percentile Calculations",
+    "status": "PASS",
+    "message": "p95=190ms, p99=190ms",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.597799"
+  },
+  {
+    "test": "Error Rate",
+    "status": "PASS",
+    "message": "Error rate: 23.08%",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.597804"
+  },
+  {
+    "test": "Metrics Summary",
+    "status": "PASS",
+    "message": "All metrics present",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.597841"
+  },
+  {
+    "test": "Reset Metrics",
+    "status": "PASS",
+    "message": "All metrics cleared",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.597850"
+  },
+  {
+    "test": "Overall Health Check",
+    "status": "PASS",
+    "message": "Status: degraded",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.607575"
+  },
+  {
+    "test": "Service Health",
+    "status": "PASS",
+    "message": "Service: healthy",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.611199"
+  },
+  {
+    "test": "Database Health",
+    "status": "PASS",
+    "message": "DB: healthy",
+    "details": {
+      "rls_policies": 0,
+      "rls_enabled": false
+    },
+    "timestamp": "2026-01-28T07:22:28.615893"
+  },
+  {
+    "test": "Cache Health",
+    "status": "PASS",
+    "message": "Cache: healthy",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.619304"
+  },
+  {
+    "test": "Auth Health",
+    "status": "PASS",
+    "message": "Auth: healthy",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.622283"
+  },
+  {
+    "test": "Metrics Endpoint",
+    "status": "PASS",
+    "message": "Metrics available",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.625904"
+  },
+  {
+    "test": "Rate Limit API",
+    "status": "SKIP",
+    "message": "TEST_TOKEN not set - skipping API tests",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.626071"
+  },
+  {
+    "test": "404 Error Response",
+    "status": "PASS",
+    "message": "Error type: not_found",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.635029"
+  },
+  {
+    "test": "401 Error Response",
+    "status": "PASS",
+    "message": "Authentication error formatted correctly",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.638156"
+  },
+  {
+    "test": "422 Validation Error",
+    "status": "PASS",
+    "message": "Validation error formatted correctly",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.641473"
+  },
+  {
+    "test": "Step 1: Rate Limit Check",
+    "status": "PASS",
+    "message": "Request allowed",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.644096"
+  },
+  {
+    "test": "Step 2: Process Request",
+    "status": "PASS",
+    "message": "Processed in 50.16ms",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.694294"
+  },
+  {
+    "test": "Step 3: Record Metrics",
+    "status": "PASS",
+    "message": "Metrics recorded",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.697392"
+  },
+  {
+    "test": "Step 4: Structured Logging",
+    "status": "PASS",
+    "message": "Request logged",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.697507"
+  },
+  {
+    "test": "Step 5: Verify Metrics",
+    "status": "PASS",
+    "message": "Total requests: 1",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.697546"
+  },
+  {
+    "test": "Step 6: Error Response",
+    "status": "PASS",
+    "message": "Error response created",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.697564"
+  },
+  {
+    "test": "Integration Flow Complete",
+    "status": "PASS",
+    "message": "All steps passed",
+    "details": null,
+    "timestamp": "2026-01-28T07:22:28.697567"
+  }
+]

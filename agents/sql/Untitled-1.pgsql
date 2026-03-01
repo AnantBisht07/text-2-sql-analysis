@@ -1,0 +1,1 @@
+SELECT "id", "name", "meta_data", "filters", "content", "embedding", "usage", "created_at", "updated_at", "content_hash", "content_id" FROM "ai"."sql_agent_knowledge" LIMIT 1000;

@@ -1,0 +1,96 @@
+{
+  "table_name": "employees",
+  "table_description": "Table containing 9 rows",
+  "table_columns": [
+    {
+      "name": "employee_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "last_name",
+      "type": "VARCHAR(20)",
+      "description": ""
+    },
+    {
+      "name": "first_name",
+      "type": "VARCHAR(10)",
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR(30)",
+      "description": ""
+    },
+    {
+      "name": "title_of_courtesy",
+      "type": "VARCHAR(25)",
+      "description": ""
+    },
+    {
+      "name": "birth_date",
+      "type": "DATE",
+      "description": ""
+    },
+    {
+      "name": "hire_date",
+      "type": "DATE",
+      "description": ""
+    },
+    {
+      "name": "address",
+      "type": "VARCHAR(60)",
+      "description": ""
+    },
+    {
+      "name": "city",
+      "type": "VARCHAR(15)",
+      "description": ""
+    },
+    {
+      "name": "region",
+      "type": "VARCHAR(15)",
+      "description": ""
+    },
+    {
+      "name": "postal_code",
+      "type": "VARCHAR(10)",
+      "description": ""
+    },
+    {
+      "name": "country",
+      "type": "VARCHAR(15)",
+      "description": ""
+    },
+    {
+      "name": "home_phone",
+      "type": "VARCHAR(24)",
+      "description": ""
+    },
+    {
+      "name": "extension",
+      "type": "VARCHAR(4)",
+      "description": ""
+    },
+    {
+      "name": "photo",
+      "type": "BYTEA",
+      "description": ""
+    },
+    {
+      "name": "notes",
+      "type": "TEXT",
+      "description": ""
+    },
+    {
+      "name": "reports_to",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "photo_path",
+      "type": "VARCHAR(255)",
+      "description": ""
+    }
+  ]
+}

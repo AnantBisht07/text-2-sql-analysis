@@ -1,0 +1,91 @@
+{
+  "started_at": "2026-01-05T10:34:42.862416",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 10,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 10,
+      "correct": 2,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 11,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT cdscode AS school_code\nFROM bird_california_schools.frpm\nWHERE (\"Enrollment (K-12)\" + \"Enrollment (Ages 5-17)\") > 500",
+          "pred_time_ms": 9.617805480957031,
+          "gold_time_ms": 73.87089729309082
+        },
+        {
+          "question_id": 12,
+          "status": "sql_error",
+          "error": "syntax error at or near \">\"\nLINE 4: .../ NULLIF(s.numtsttakr, 0) > 0.3</parameterinvfunction_calls>\n                                                                      ^",
+          "correct": false
+        },
+        {
+          "question_id": 17,
+          "status": "sql_error",
+          "error": "syntax error at or near \">\"\nLINE 14: </invoke>\n                 ^",
+          "correct": false
+        },
+        {
+          "question_id": 23,
+          "status": "sql_error",
+          "error": "syntax error at or near \"only\"\nLINE 1: Select only the columns mentioned: school names and full str...\n               ^",
+          "correct": false
+        },
+        {
+          "question_id": 24,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT DISTINCT f.\"School Name\" AS school_name\nFROM bird_california_schools.frpm f\nJOIN bird_california_schools.satscores s ON f.cdscode = s.cds\nWHERE f.\"Free Meal Count (K-12)\" / NULLIF(f.\"Enrollment (K-12)\", 0) > 0.1\n    AND s.numge1500 > 0\n    AND f.\"School Name\" IS NOT NULL\nORDER BY f.\"School Name\"",
+          "pred_time_ms": 10.502815246582031,
+          "gold_time_ms": 5.252838134765625
+        },
+        {
+          "question_id": 25,
+          "status": "sql_error",
+          "error": "syntax error at or near \">\"\nLINE 5: </invoke>\n                ^",
+          "correct": false
+        },
+        {
+          "question_id": 26,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 27,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT \n    sat.sname AS school_name,\n    sat.avgscrwrite AS average_writing_score,\n    sch.phone AS communication_number\nFROM bird_california_schools.satscores sat\nJOIN bird_california_schools.schools sch ON sat.cds = sch.cdscode\nWHERE sat.rtype = 'S'  -- Only school records\n    AND (\n        (sch.opendate > '1991-12-31'::DATE) \n        OR \n        (sch.closeddate IS NOT NULL AND sch.closeddate < '2000-01-01'::DATE)\n    )\n    AND sat.avgscrwrite IS NOT NULL\n    AND sat.sname IS NOT NULL\nORDER BY sat.avgscrwrite DESC\nLIMIT 100",
+          "pred_time_ms": 7.176399230957031,
+          "gold_time_ms": 39.3068790435791
+        },
+        {
+          "question_id": 28,
+          "status": "sql_error",
+          "error": "syntax error at or near \")\"\nLINE 13: ),\n         ^",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.2,
+    "correct": 2,
+    "total": 10
+  },
+  "success": true,
+  "completed_at": "2026-01-05T10:41:58.609463"
+}

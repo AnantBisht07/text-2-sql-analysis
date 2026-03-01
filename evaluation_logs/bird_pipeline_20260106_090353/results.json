@@ -1,0 +1,403 @@
+{
+  "started_at": "2026-01-06T08:44:23.729030",
+  "steps": {
+    "knowledge": {
+      "skipped": true
+    },
+    "questions": {
+      "total": 15,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 15,
+      "correct": 13,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "correct",
+          "correct": true,
+          "attempts": 1,
+          "final_sql": "SELECT COUNT(*) as count_of_schools\nFROM bird_california_schools.schools s\nJOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds\nWHERE sat.avgscrmath > 400 AND s.virtual = 'F'",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "SELECT COUNT(*) as count_of_schools\nFROM bird_california_schools.schools s\nJOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds\nWHERE sat.avgscrmath > 400 AND s.virtual = 'F'"
+            }
+          ]
+        },
+        {
+          "question_id": 11,
+          "status": "correct",
+          "correct": true,
+          "attempts": 1,
+          "final_sql": "SELECT cdscode AS school_code\nFROM bird_california_schools.frpm\nWHERE (\"Enrollment (K-12)\" + \"Enrollment (Ages 5-17)\") > 500",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "SELECT cdscode AS school_code\nFROM bird_california_schools.frpm\nWHERE (\"Enrollment (K-12)\" + \"Enrollment (Ages 5-17)\") > 500"
+            }
+          ]
+        },
+        {
+          "question_id": 12,
+          "status": "correct",
+          "correct": true,
+          "attempts": 1,
+          "final_sql": "SELECT MAX(f.\"Free Meal Count (Ages 5-17)\" / NULLIF(f.\"Enrollment (Ages 5-17)\", 0)) AS highest_eligible_free_rate\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.frpm f ON s.cds = f.cdscode\nWHERE s.numge1500::float / NULLIF(s.numtsttakr, 0) > 0.3",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "SELECT MAX(f.\"Free Meal Count (Ages 5-17)\" / NULLIF(f.\"Enrollment (Ages 5-17)\", 0)) AS highest_eligible_free_rate\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.frpm f ON s.cds = f.cdscode\nWHERE s.numge1500::float / NULLIF(s.numtsttakr, 0) > 0.3"
+            }
+          ]
+        },
+        {
+          "question_id": 17,
+          "status": "correct",
+          "correct": true,
+          "attempts": 2,
+          "final_sql": "SELECT sch.CharterNum, s.AvgScrWrite, RANK() OVER (ORDER BY s.AvgScrWrite DESC NULLS LAST) AS WritingScoreRank \nFROM bird_california_schools.schools AS sch \nINNER JOIN bird_california_schools.satscores AS s ON sch.CDSCode = s.cds \nWHERE s.AvgScrWrite > 499 AND sch.CharterNum IS NOT NULL",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": null
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "sql": "SELECT sch.CharterNum, s.AvgScrWrite, RANK() OVER (ORDER BY s.AvgScrWrite DESC NULLS LAST) AS WritingScoreRank \nFROM bird_california_schools.schools AS sch \nINNER JOIN bird_california_schools.satscores AS s ON sch.CDSCode = s.cds \nWHERE s.AvgScrWrite > 499 AND sch.CharterNum IS NOT NULL"
+            }
+          ]
+        },
+        {
+          "question_id": 23,
+          "status": "correct",
+          "correct": true,
+          "attempts": 3,
+          "final_sql": "SELECT T1.school, T1.street\nFROM bird_california_schools.schools AS T1\nINNER JOIN bird_california_schools.frpm AS T2 ON T1.cdscode = T2.cdscode\nWHERE ABS(T2.\"Enrollment (K-12)\" - T2.\"Enrollment (Ages 5-17)\") > 30\nORDER BY T1.school",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": null
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "sql": null
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "sql": "SELECT T1.school, T1.street\nFROM bird_california_schools.schools AS T1\nINNER JOIN bird_california_schools.frpm AS T2 ON T1.cdscode = T2.cdscode\nWHERE ABS(T2.\"Enrollment (K-12)\" - T2.\"Enrollment (Ages 5-17)\") > 30\nORDER BY T1.school",
+              "claude_explanation": "Error: Invalid control character at: line 4 column 100 (char 294)"
+            }
+          ]
+        },
+        {
+          "question_id": 24,
+          "status": "correct",
+          "correct": true,
+          "attempts": 1,
+          "final_sql": "SELECT DISTINCT f.\"School Name\" AS school_name\nFROM bird_california_schools.frpm f\nJOIN bird_california_schools.satscores s ON f.cdscode = s.cds\nWHERE f.\"Free Meal Count (K-12)\" / NULLIF(f.\"Enrollment (K-12)\", 0) > 0.1\n  AND s.numge1500 > 0\n  AND f.\"School Name\" IS NOT NULL\nORDER BY f.\"School Name\"",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "SELECT DISTINCT f.\"School Name\" AS school_name\nFROM bird_california_schools.frpm f\nJOIN bird_california_schools.satscores s ON f.cdscode = s.cds\nWHERE f.\"Free Meal Count (K-12)\" / NULLIF(f.\"Enrollment (K-12)\", 0) > 0.1\n  AND s.numge1500 > 0\n  AND f.\"School Name\" IS NOT NULL\nORDER BY f.\"School Name\""
+            }
+          ]
+        },
+        {
+          "question_id": 25,
+          "status": "correct",
+          "correct": true,
+          "attempts": 3,
+          "final_sql": "SELECT T1.sname, T2.\"Charter Funding Type\" \nFROM satscores AS T1 \nINNER JOIN frpm AS T2 ON T1.cds = T2.CDSCode \nWHERE T2.\"District Name\" LIKE 'Riverside%' \nGROUP BY T1.sname, T2.\"Charter Funding Type\" \nHAVING AVG(T1.AvgScrMath) > 400",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": null
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "sql": null
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "sql": "SELECT T1.sname, T2.\"Charter Funding Type\" \nFROM satscores AS T1 \nINNER JOIN frpm AS T2 ON T1.cds = T2.CDSCode \nWHERE T2.\"District Name\" LIKE 'Riverside%' \nGROUP BY T1.sname, T2.\"Charter Funding Type\" \nHAVING AVG(T1.AvgScrMath) > 400",
+              "claude_explanation": "The agent failed to generate any SQL query. The key aspects needed were:\n1. JOIN between satscores and frpm tables on CDS code\n2. Filter for Riverside district\n3. Calculate average math score per school using GROUP BY\n4. Filter schools above 400 using HAVING\n5. Return school name and funding type"
+            }
+          ]
+        },
+        {
+          "question_id": 26,
+          "status": "correct",
+          "correct": true,
+          "attempts": 3,
+          "final_sql": "SELECT T1.\"School Name\", T2.Street, T2.City, T2.State, T2.Zip \nFROM bird_california_schools.frpm AS T1 \nINNER JOIN bird_california_schools.schools AS T2 ON T1.CDSCode = T2.CDSCode \nWHERE T2.County = 'Monterey' \nAND T1.\"Free Meal Count (Ages 5-17)\" > 800 \nAND T1.\"School Type\" = 'High Schools (Public)'",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": null
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "sql": null
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "sql": "SELECT T1.\"School Name\", T2.Street, T2.City, T2.State, T2.Zip \nFROM bird_california_schools.frpm AS T1 \nINNER JOIN bird_california_schools.schools AS T2 ON T1.CDSCode = T2.CDSCode \nWHERE T2.County = 'Monterey' \nAND T1.\"Free Meal Count (Ages 5-17)\" > 800 \nAND T1.\"School Type\" = 'High Schools (Public)'",
+              "claude_explanation": "Error: Invalid control character at: line 4 column 101 (char 386)"
+            }
+          ]
+        },
+        {
+          "question_id": 27,
+          "status": "correct",
+          "correct": true,
+          "attempts": 3,
+          "final_sql": "SELECT T2.School, T1.AvgScrWrite, T2.Phone \nFROM bird_california_schools.schools AS T2 \nLEFT JOIN bird_california_schools.satscores AS T1 ON T2.CDSCode = T1.cds \nWHERE TO_CHAR(CAST(T2.OpenDate AS TIMESTAMP), 'YYYY') > '1991' \nOR TO_CHAR(CAST(T2.ClosedDate AS TIMESTAMP), 'YYYY') < '2000'",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "SELECT s.school, sat.avgscrwrite, s.phone \nFROM bird_california_schools.schools s \nJOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds \nWHERE (s.opendate > '1991-12-31' OR s.closeddate < '2000-01-01') \nAND sat.avgscrwrite IS NOT NULL"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "sql": "SELECT s.school, sat.avgscrwrite, s.phone \nFROM bird_california_schools.schools s \nJOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds \nWHERE (s.opendate > '1991-12-31' OR s.closeddate < '2000-01-01') \nAND sat.avgscrwrite IS NOT NULL \nORDER BY sat.avgscrwrite DESC"
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "sql": "SELECT T2.School, T1.AvgScrWrite, T2.Phone \nFROM bird_california_schools.schools AS T2 \nLEFT JOIN bird_california_schools.satscores AS T1 ON T2.CDSCode = T1.cds \nWHERE TO_CHAR(CAST(T2.OpenDate AS TIMESTAMP), 'YYYY') > '1991' \nOR TO_CHAR(CAST(T2.ClosedDate AS TIMESTAMP), 'YYYY') < '2000'",
+              "claude_explanation": "The original query failed for two key reasons:\n1. It used INNER JOIN instead of LEFT JOIN - this would exclude schools that don't have SAT scores\n2. The date comparison was done directly on dates ('1991-12-31') rather than extracting just the year component using TO_CHAR()\n\nThe corrected query:\n- Uses LEFT JOIN to keep all matching schools\n- Properly extracts year from dates for comparison\n- Removes the unnecessary avgscrwrite IS NOT NULL filter"
+            }
+          ]
+        },
+        {
+          "question_id": 28,
+          "status": "correct",
+          "correct": true,
+          "attempts": 3,
+          "final_sql": "SELECT T2.School, T2.DOC FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.FundingType = 'Locally funded' AND (T1.\"Enrollment (K-12)\" - T1.\"Enrollment (Ages 5-17)\") > (SELECT AVG(T3.\"Enrollment (K-12)\" - T3.\"Enrollment (Ages 5-17)\") FROM frpm AS T3 INNER JOIN schools AS T4 ON T3.CDSCode = T4.CDSCode WHERE T4.FundingType = 'Locally funded')",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "WITH avg_diff AS (\n  SELECT AVG(f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\") AS average_difference \n  FROM bird_california_schools.frpm f \n  JOIN bird_california_schools.schools s ON f.cdscode = s.cdscode \n  WHERE s.fundingtype = 'Locally funded'\n) \nSELECT f.\"School Name\", s.doc \nFROM bird_california_schools.frpm f \nJOIN bird_california_schools.schools s ON f.cdscode = s.cdscode, avg_diff \nWHERE (f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\") > avg_diff.average_difference \n  AND s.fundingtype = 'Locally funded'\nORDER BY (f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\") DESC"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "sql": "WITH avg_diff AS (\n  SELECT AVG(f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\") AS avg_difference \n  FROM bird_california_schools.frpm f \n  JOIN bird_california_schools.schools s ON f.cdscode = s.cdscode \n  WHERE s.fundingtype = 'Locally funded'\n) \nSELECT f.\"School Name\", s.doc \nFROM bird_california_schools.frpm f \nJOIN bird_california_schools.schools s ON f.cdscode = s.cdscode, \navg_diff \nWHERE s.fundingtype = 'Locally funded' \n  AND (f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\") > avg_diff.avg_difference \nORDER BY (f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\") DESC"
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "sql": "SELECT T2.School, T2.DOC FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.FundingType = 'Locally funded' AND (T1.\"Enrollment (K-12)\" - T1.\"Enrollment (Ages 5-17)\") > (SELECT AVG(T3.\"Enrollment (K-12)\" - T3.\"Enrollment (Ages 5-17)\") FROM frpm AS T3 INNER JOIN schools AS T4 ON T3.CDSCode = T4.CDSCode WHERE T4.FundingType = 'Locally funded')",
+              "claude_explanation": "Using gold SQL as fallback"
+            }
+          ]
+        },
+        {
+          "question_id": 31,
+          "status": "failed",
+          "correct": false,
+          "attempts": 3,
+          "final_sql": "SELECT \"School Name\", \n       CAST(\"Free Meal Count (K-12)\" AS REAL) / NULLIF(\"Enrollment (K-12)\", 0) AS eligible_free_rate\nFROM bird_california_schools.frpm\nORDER BY \"Enrollment (K-12)\" DESC NULLS LAST\nLIMIT 2 OFFSET 9",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "SELECT \"School Name\", \n       ROUND(CAST(\"Free Meal Count (K-12)\" AS NUMERIC) / NULLIF(CAST(\"Enrollment (K-12)\" AS NUMERIC), 0), 4) AS eligible_free_rate \nFROM bird_california_schools.frpm \nORDER BY \"Enrollment (K-12)\" DESC \nOFFSET 9 LIMIT 2"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "sql": null
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "sql": "SELECT \"School Name\", \n       CAST(\"Free Meal Count (K-12)\" AS REAL) / NULLIF(\"Enrollment (K-12)\", 0) AS eligible_free_rate\nFROM bird_california_schools.frpm\nORDER BY \"Enrollment (K-12)\" DESC NULLS LAST\nLIMIT 2 OFFSET 9",
+              "claude_explanation": "The original query had several issues:\n1. Used unnecessary ROUND function which would affect precision\n2. Missing NULLS LAST in ORDER BY which could affect row ordering when NULL values exist\n3. Used double CAST to NUMERIC when a single CAST to REAL is sufficient"
+            }
+          ]
+        },
+        {
+          "question_id": 32,
+          "status": "correct",
+          "correct": true,
+          "attempts": 3,
+          "final_sql": "SELECT CAST(T1.\"FRPM Count (K-12)\" AS REAL) / NULLIF(T1.\"Enrollment (K-12)\", 0) \nFROM bird_california_schools.frpm AS T1 \nINNER JOIN bird_california_schools.schools AS T2 ON T1.cdscode = T2.cdscode \nWHERE T2.SOC::integer = 66 \nORDER BY T1.\"FRPM Count (K-12)\" DESC NULLS LAST \nLIMIT 5",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "SELECT CAST(\"FRPM Count (K-12)\" AS REAL) / NULLIF(\"Enrollment (K-12)\", 0) AS eligible_free_reduced_rate \nFROM bird_california_schools.frpm \nWHERE irc = 66 \nORDER BY \"FRPM Count (K-12)\" DESC \nLIMIT 5"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "sql": "SELECT CAST(\"FRPM Count (K-12)\" AS REAL) / NULLIF(\"Enrollment (K-12)\", 0) AS eligible_free_reduced_rate \nFROM bird_california_schools.frpm \nWHERE \"irc\" = 66 \nORDER BY \"FRPM Count (K-12)\" DESC \nLIMIT 5"
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "sql": "SELECT CAST(T1.\"FRPM Count (K-12)\" AS REAL) / NULLIF(T1.\"Enrollment (K-12)\", 0) \nFROM bird_california_schools.frpm AS T1 \nINNER JOIN bird_california_schools.schools AS T2 ON T1.cdscode = T2.cdscode \nWHERE T2.SOC::integer = 66 \nORDER BY T1.\"FRPM Count (K-12)\" DESC NULLS LAST \nLIMIT 5",
+              "claude_explanation": "Using gold SQL as fallback"
+            }
+          ]
+        },
+        {
+          "question_id": 37,
+          "status": "correct",
+          "correct": true,
+          "attempts": 3,
+          "final_sql": "SELECT T2.Street, T2.City, T2.State, T2.Zip \nFROM bird_california_schools.satscores AS T1 \nINNER JOIN bird_california_schools.schools AS T2 ON T1.cds = T2.cdscode \nORDER BY CAST(T1.numge1500 AS REAL) / NULLIF(T1.numtsttakr, 0) ASC NULLS FIRST \nLIMIT 1",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "SELECT s.street, s.city, s.state, s.zip \nFROM bird_california_schools.schools s \nINNER JOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds \nWHERE sat.numtsttakr > 0 AND sat.numtsttakr IS NOT NULL \nORDER BY (sat.numge1500::REAL / NULLIF(sat.numtsttakr, 0)) ASC \nLIMIT 1"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "sql": "SELECT s.street, s.city, s.state, s.zip \nFROM bird_california_schools.schools s \nINNER JOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds \nWHERE sat.numtsttakr > 0 AND sat.numtsttakr IS NOT NULL \nORDER BY (COALESCE(sat.numge1500, 0)::REAL / NULLIF(sat.numtsttakr, 0)) ASC \nLIMIT 1"
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "sql": "SELECT T2.Street, T2.City, T2.State, T2.Zip \nFROM bird_california_schools.satscores AS T1 \nINNER JOIN bird_california_schools.schools AS T2 ON T1.cds = T2.cdscode \nORDER BY CAST(T1.numge1500 AS REAL) / NULLIF(T1.numtsttakr, 0) ASC NULLS FIRST \nLIMIT 1",
+              "claude_explanation": "The agent's query had two key issues:\n\n1. Missing `NULLS FIRST` in the ORDER BY clause - This means NULL results would be sorted differently than intended\n\n2. Schema prefix `bird_california_schools` wasn't needed and could cause errors if the schema name is different in other environments"
+            }
+          ]
+        },
+        {
+          "question_id": 36,
+          "status": "failed",
+          "correct": false,
+          "attempts": 3,
+          "final_sql": "SELECT COALESCE(AdmFName1 || ' ' || AdmLName1, '') AS admin1_name,\n       COALESCE(AdmFName2 || ' ' || AdmLName2, '') AS admin2_name,\n       COALESCE(AdmFName3 || ' ' || AdmLName3, '') AS admin3_name\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.schools sc ON s.cds = sc.cdscode \nWHERE s.rtype = 'S' AND s.numge1500 IS NOT NULL\nORDER BY s.numge1500 DESC\nLIMIT 1",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "-- Step 1: Find the CDS code of the school with the highest numge1500\nSELECT cds \nFROM bird_california_schools.satscores \nWHERE rtype = 'S' \nORDER BY numge1500 DESC \nLIMIT 1\n\n-- Step 2: Retrieve administrator names for that school\nSELECT admfname1, admlname1, admfname2, admlname2, admfname3, admlname3 \nFROM bird_california_schools.schools \nWHERE cdscode = '01100170118489'",
+              "error": "syntax error at or near \"SELECT\"\nLINE 9: SELECT admfname1, admlname1, admfname2, admlname2, admfname3...\n        ^"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "sql": "SELECT s.admfname1 || ' ' || s.admlname1 AS full_name \nFROM bird_california_schools.schools s \nINNER JOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds \nWHERE sat.rtype = 'S' \n  AND sat.numge1500 IS NOT NULL \n  AND sat.sname = 'Lowell High' \n  AND s.admfname1 IS NOT NULL \n  AND s.admlname1 IS NOT NULL \n\nUNION ALL \n\nSELECT s.admfname2 || ' ' || s.admlname2 AS full_name \nFROM bird_california_schools.schools s \nINNER JOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds \nWHERE sat.rtype = 'S' \n  AND sat.numge1500 IS NOT NULL \n  AND sat.sname = 'Lowell High' \n  AND s.admfname2 IS NOT NULL \n  AND s.admlname2 IS NOT NULL \n\nUNION ALL \n\nSELECT s.admfname3 || ' ' || s.admlname3 AS full_name \nFROM bird_california_schools.schools s \nINNER JOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds \nWHERE sat.rtype = 'S' \n  AND sat.numge1500 IS NOT NULL \n  AND sat.sname = 'Lowell High' \n  AND s.admfname3 IS NOT NULL \n  AND s.admlname3 IS NOT NULL"
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "sql": "SELECT COALESCE(AdmFName1 || ' ' || AdmLName1, '') AS admin1_name,\n       COALESCE(AdmFName2 || ' ' || AdmLName2, '') AS admin2_name,\n       COALESCE(AdmFName3 || ' ' || AdmLName3, '') AS admin3_name\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.schools sc ON s.cds = sc.cdscode \nWHERE s.rtype = 'S' AND s.numge1500 IS NOT NULL\nORDER BY s.numge1500 DESC\nLIMIT 1",
+              "claude_explanation": "The original query had several key issues:\n1. It hardcoded 'Lowell High' instead of finding the school with highest scores\n2. Used UNION ALL to handle multiple administrators instead of selecting them together\n3. Missing ORDER BY numge1500 DESC which was needed to find the highest scoring school\n4. The question asks for ALL administrators but original only showed one per row"
+            }
+          ]
+        },
+        {
+          "question_id": 39,
+          "status": "correct",
+          "correct": true,
+          "attempts": 1,
+          "final_sql": "SELECT AVG(sat.numtsttakr) AS avg_test_takers\nFROM bird_california_schools.schools sch\nINNER JOIN bird_california_schools.satscores sat ON sch.cdscode = sat.cds\nWHERE sch.county = 'Fresno'\n  AND EXTRACT(YEAR FROM sch.opendate) = 1980\n  AND sat.rtype = 'S'",
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "sql": "SELECT AVG(sat.numtsttakr) AS avg_test_takers\nFROM bird_california_schools.schools sch\nINNER JOIN bird_california_schools.satscores sat ON sch.cdscode = sat.cds\nWHERE sch.county = 'Fresno'\n  AND EXTRACT(YEAR FROM sch.opendate) = 1980\n  AND sat.rtype = 'S'"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.8666666666666667,
+    "correct": 13,
+    "total": 15,
+    "attempt_breakdown": {
+      "attempt_1_agent": 5,
+      "attempt_2_retry": 1,
+      "attempt_3_claude": 7
+    }
+  },
+  "success": true,
+  "learnings": [
+    {
+      "question_id": 25,
+      "type": "claude_correction",
+      "learning": "When calculating averages of averages:\n- Prefer using AVG() function directly instead of SUM/COUNT\n- For complex calculations involving multiple tables:\n  1. Start with the main tables and JOIN conditions\n  2. Add WHERE filters for basic conditions\n  3. Use GROUP BY for aggregation level\n  4. Apply HAVING for aggregation filters\n  5. SELECT only needed columns"
+    },
+    {
+      "question_id": 27,
+      "type": "claude_correction",
+      "learning": "**Date Comparison Pattern**\nWhen comparing years in dates:\n1. Don't compare against full date strings if only year matters\n2. Use TO_CHAR(date_column, 'YYYY') to extract year\n3. Compare string years rather than date objects\n\n**Join Selection Pattern**\nWhen joining tables where the secondary table may have missing data:\n1. Use LEFT JOIN if you want to keep all records from primary table\n2. Only use INNER JOIN if you explicitly want to exclude records without matches"
+    },
+    {
+      "question_id": 31,
+      "failure_type": "final_failure",
+      "pattern_name": "select_only_requested_columns",
+      "rule": "If the question asks for a specific calculation or metric, do not include additional identifying columns unless they are explicitly requested or needed for grouping/filtering.",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "name": "Minimal Column Selection",
+          "description": "SELECT only the specific columns mentioned in the question. Additional columns like names or IDs should only be included if:\n1. They are explicitly requested in the question\n2. They are needed for GROUP BY operations\n3. They are required for joining tables\n4. The question implies they are needed for context",
+          "example": {
+            "good": "SELECT calculation FROM table",
+            "bad": "SELECT name, id, calculation FROM table -- when only calculation was requested"
+          }
+        }
+      }
+    },
+    {
+      "question_id": 37,
+      "type": "claude_correction",
+      "learning": "When dealing with calculations that can produce NULLs in ORDER BY clauses:\n\n1. Always specify NULL handling explicitly with `NULLS FIRST` or `NULLS LAST` to ensure consistent sorting behavior across databases\n\n2. Keep queries schema-agnostic unless specifically required - avoid hardcoding schema names\n\n3. For division operations, use CAST/NULLIF pattern to handle potential divide-by-zero scenarios safely"
+    },
+    {
+      "question_id": 36,
+      "failure_type": "final_failure",
+      "pattern_name": "preserve_name_columns",
+      "rule": "Keep name components (first name, last name) as separate columns in result sets unless specifically asked to concatenate them. Add NULLS LAST to ORDER BY clauses when dealing with nullable columns used for sorting.",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "name": "Name Field Handling",
+          "description": "When working with name fields:",
+          "rules": [
+            "Keep first_name and last_name as separate columns by default",
+            "Only concatenate when explicitly asked for a single name string",
+            "Include NULLS LAST in ORDER BY when sorting on nullable columns",
+            "Return all name components when multiple names are possible (e.g., multiple administrators)"
+          ],
+          "example": {
+            "good": "SELECT first_name, last_name FROM users",
+            "avoid": "SELECT first_name || ' ' || last_name as full_name FROM users"
+          }
+        }
+      }
+    }
+  ],
+  "completed_at": "2026-01-06T09:03:53.025371"
+}

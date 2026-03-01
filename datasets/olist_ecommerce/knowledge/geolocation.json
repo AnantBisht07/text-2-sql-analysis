@@ -1,0 +1,31 @@
+{
+  "table_name": "geolocation",
+  "table_description": "The geolocation table stores geographical data related to specific zip code prefixes, including latitude, longitude, city, and state information. This table is useful for mapping and location-based analysis.",
+  "table_columns": [
+    {
+      "name": "geolocation_zip_code_prefix",
+      "type": "BIGINT",
+      "description": "The prefix of the zip code associated with the geographical location."
+    },
+    {
+      "name": "geolocation_lat",
+      "type": "DOUBLE PRECISION",
+      "description": "The latitude coordinate of the geographical location."
+    },
+    {
+      "name": "geolocation_lng",
+      "type": "DOUBLE PRECISION",
+      "description": "The longitude coordinate of the geographical location."
+    },
+    {
+      "name": "geolocation_city",
+      "type": "TEXT",
+      "description": "The city name associated with the geographical location."
+    },
+    {
+      "name": "geolocation_state",
+      "type": "TEXT",
+      "description": "The state abbreviation associated with the geographical location."
+    }
+  ]
+}

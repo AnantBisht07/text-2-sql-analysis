@@ -1,0 +1,133 @@
+{
+  "analysis_date": "2026-02-04T14:41:24.164100",
+  "tables_with_vectors": [
+    {
+      "schema": "ai",
+      "table": "agno_docs",
+      "vector_column": "embedding",
+      "vector_dimension": 1536,
+      "row_count": 0,
+      "migration_strategy": "split_and_migrate",
+      "target_doltgres_table": "ai.agno_docs",
+      "target_qdrant_collection": "agno_docs_vectors"
+    },
+    {
+      "schema": "ai",
+      "table": "deep_knowledge",
+      "vector_column": "embedding",
+      "vector_dimension": 1536,
+      "row_count": 0,
+      "migration_strategy": "split_and_migrate",
+      "target_doltgres_table": "ai.deep_knowledge",
+      "target_qdrant_collection": "deep_knowledge_vectors"
+    },
+    {
+      "schema": "ai",
+      "table": "research_snapshots",
+      "vector_column": "embedding",
+      "vector_dimension": 1536,
+      "row_count": 0,
+      "migration_strategy": "split_and_migrate",
+      "target_doltgres_table": "ai.research_snapshots",
+      "target_qdrant_collection": "research_snapshots_vectors"
+    },
+    {
+      "schema": "ai",
+      "table": "sql_agent_knowledge",
+      "vector_column": "embedding",
+      "vector_dimension": 1536,
+      "row_count": 0,
+      "migration_strategy": "split_and_migrate",
+      "target_doltgres_table": "ai.sql_agent_knowledge",
+      "target_qdrant_collection": "sql_agent_knowledge_vectors"
+    },
+    {
+      "schema": "olist_ecommerce",
+      "table": "olist_ecommerce_knowledge",
+      "vector_column": "embedding",
+      "vector_dimension": 1536,
+      "row_count": 0,
+      "migration_strategy": "split_and_migrate",
+      "target_doltgres_table": "olist_ecommerce.olist_ecommerce_knowledge",
+      "target_qdrant_collection": "olist_ecommerce_knowledge_vectors"
+    }
+  ],
+  "tables_without_vectors": [
+    {
+      "schema": "ai",
+      "table": "agno_eval_runs",
+      "row_count": 0,
+      "migration_strategy": "direct_migrate_to_doltgres",
+      "target_doltgres_table": "ai.agno_eval_runs"
+    },
+    {
+      "schema": "ai",
+      "table": "agno_knowledge",
+      "row_count": 0,
+      "migration_strategy": "direct_migrate_to_doltgres",
+      "target_doltgres_table": "ai.agno_knowledge"
+    },
+    {
+      "schema": "ai",
+      "table": "agno_memories",
+      "row_count": 0,
+      "migration_strategy": "direct_migrate_to_doltgres",
+      "target_doltgres_table": "ai.agno_memories"
+    },
+    {
+      "schema": "ai",
+      "table": "agno_metrics",
+      "row_count": 0,
+      "migration_strategy": "direct_migrate_to_doltgres",
+      "target_doltgres_table": "ai.agno_metrics"
+    },
+    {
+      "schema": "ai",
+      "table": "agno_schema_versions",
+      "row_count": 7,
+      "migration_strategy": "direct_migrate_to_doltgres",
+      "target_doltgres_table": "ai.agno_schema_versions"
+    },
+    {
+      "schema": "ai",
+      "table": "agno_sessions",
+      "row_count": 4,
+      "migration_strategy": "direct_migrate_to_doltgres",
+      "target_doltgres_table": "ai.agno_sessions"
+    },
+    {
+      "schema": "ai",
+      "table": "agno_spans",
+      "row_count": 96,
+      "migration_strategy": "direct_migrate_to_doltgres",
+      "target_doltgres_table": "ai.agno_spans"
+    },
+    {
+      "schema": "ai",
+      "table": "agno_traces",
+      "row_count": 20,
+      "migration_strategy": "direct_migrate_to_doltgres",
+      "target_doltgres_table": "ai.agno_traces"
+    },
+    {
+      "schema": "ai",
+      "table": "project_access",
+      "row_count": 2,
+      "migration_strategy": "direct_migrate_to_doltgres",
+      "target_doltgres_table": "ai.project_access"
+    },
+    {
+      "schema": "ai",
+      "table": "projects",
+      "row_count": 2,
+      "migration_strategy": "direct_migrate_to_doltgres",
+      "target_doltgres_table": "ai.projects"
+    }
+  ],
+  "summary": {
+    "total_tables": 15,
+    "tables_with_vectors": 5,
+    "tables_without_vectors": 10,
+    "total_rows": 131
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "started_at": "2025-12-31T12:07:47.540989",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 5,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 5,
+      "correct": 2,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT COUNT(DISTINCT s.CDSCode) AS number_of_schools\nFROM bird_california_schools.schools s\nJOIN bird_california_schools.satscores st ON s.CDSCode = st.cds\nWHERE st.AvgScrMath > 400 \nAND s.Virtual = 'F'",
+          "pred_time_ms": 6.857872009277344,
+          "gold_time_ms": 7.836818695068359
+        },
+        {
+          "question_id": 11,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT CDSCode\nFROM bird_california_schools.frpm\nWHERE COALESCE(\"Enrollment (K-12)\", 0) + COALESCE(\"Enrollment (Ages 5-17)\", 0) > 500\nORDER BY CDSCode",
+          "pred_time_ms": 20.630359649658203,
+          "gold_time_ms": 54.984331130981445
+        },
+        {
+          "question_id": 12,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT MAX(f.\"Free Meal Count (Ages 5-17)\"::float / NULLIF(f.\"Enrollment (Ages 5-17)\"::float, 0)) AS highest_eligible_free_rate_5_17\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.frpm f ON s.cds = f.CDSCode\nWHERE s.NumGE1500::float / NULLIF(s.NumTstTakr::float, 0) > 0.3",
+          "pred_time_ms": 4.3010711669921875,
+          "gold_time_ms": 8.940458297729492
+        },
+        {
+          "question_id": 17,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT RANK() OVER (ORDER BY s.AvgScrWrite DESC NULLS LAST) AS rank, sc.CharterNum\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.schools sc ON s.cds = sc.CDSCode\nWHERE s.AvgScrWrite > 499 AND sc.CharterNum IS NOT NULL\nORDER BY s.AvgScrWrite DESC",
+          "pred_time_ms": 6.35528564453125,
+          "gold_time_ms": 6.320953369140625
+        },
+        {
+          "question_id": 23,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT f.\"School Name\", CONCAT(s.Street, ', ', s.City, ', ', s.State, ' ', s.Zip) AS full_street_address\nFROM bird_california_schools.frpm f\nJOIN bird_california_schools.schools s ON f.CDSCode = s.CDSCode\nWHERE f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\" > 30\nORDER BY f.\"School Name\"",
+          "pred_time_ms": 48.050642013549805,
+          "gold_time_ms": 38.192033767700195
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.4,
+    "correct": 2,
+    "total": 5
+  },
+  "success": true,
+  "completed_at": "2025-12-31T12:12:38.017316"
+}

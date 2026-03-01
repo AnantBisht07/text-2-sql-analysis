@@ -1,0 +1,88 @@
+services:
+  pgvector:
+    image: agnohq/pgvector:18
+    restart: unless-stopped
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql # PostgreSQL 18+ stores data in versioned subdirectories
+    environment:
+      POSTGRES_USER: ${DB_USER:-ai}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ai}
+      POSTGRES_DB: ${DB_NAME:-ai}
+    networks:
+      - agent-os
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6381:6379" # Changed to 6381 to avoid conflict with other Redis instance
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru --protected-mode no
+    networks:
+      - agent-os
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  agent-os:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${IMAGE_NAME:-agent-os}:${IMAGE_TAG:-latest}
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - /app/scripts # Prevent Windows scripts from overwriting container's fixed scripts
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      PARALLEL_API_KEY: ${PARALLEL_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      DB_HOST: pgvector
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-ai}
+      DB_PASS: ${DB_PASSWORD:-ai}
+      DB_DATABASE: ${DB_NAME:-ai}
+      AGNO_DEBUG: "True"
+      WAIT_FOR_DB: "True"
+      PRINT_ENV_ON_LOAD: "True"
+      # MCP Integration
+      OA_JWT_SECRET_KEY: ${OA_JWT_SECRET_KEY}
+      MCP_SERVER_URL: ${MCP_SERVER_URL}
+      COMPOSIO_USER_ID: ${COMPOSIO_USER_ID}
+      COMPOSIO_USER_EMAIL: ${COMPOSIO_USER_EMAIL}
+      USE_MOCK_MCP: ${USE_MOCK_MCP:-false}
+      # Authentication & Caching
+      REDIS_URL: redis://redis:6379/0 # Inside container, Redis still uses 6379
+      OA_WEB_URL: ${OA_WEB_URL}
+      TOKEN_CACHE_TTL: ${TOKEN_CACHE_TTL:-600}
+      # Google Analytics Integration
+      GA_PROPERTY_ID: ${GA_PROPERTY_ID:-520544346}
+      GA_TOKEN_JSON: ${GA_TOKEN_JSON}
+      # Prevent Python bytecode caching (fixes hot reload issues)
+      PYTHONDONTWRITEBYTECODE: "1"
+    networks:
+      - agent-os
+    depends_on:
+      - pgvector
+      - redis
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+
+networks:
+  agent-os:
+
+volumes:
+  pgdata:
+  redis_data:

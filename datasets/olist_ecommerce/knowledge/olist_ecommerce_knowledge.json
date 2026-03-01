@@ -1,0 +1,61 @@
+{
+  "table_name": "olist_ecommerce_knowledge",
+  "table_description": "The olist_ecommerce_knowledge table appears to store knowledge base content for an ecommerce platform, likely containing product information, metadata, and vector embeddings for search functionality. It tracks content versions through timestamps and hashes while supporting flexible JSON data storage.",
+  "table_columns": [
+    {
+      "name": "id",
+      "type": "VARCHAR",
+      "description": "Unique identifier for each knowledge entry"
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR",
+      "description": "Descriptive name or title of the knowledge content"
+    },
+    {
+      "name": "meta_data",
+      "type": "JSONB",
+      "description": "Additional structured information about the content in JSON format"
+    },
+    {
+      "name": "filters",
+      "type": "JSONB",
+      "description": "Filter criteria or tags associated with the content in JSON format"
+    },
+    {
+      "name": "content",
+      "type": "TEXT",
+      "description": "The full text content of the knowledge entry"
+    },
+    {
+      "name": "embedding",
+      "type": "VECTOR(1536)",
+      "description": "Vector representation of the content for similarity search (1536 dimensions)"
+    },
+    {
+      "name": "usage",
+      "type": "JSONB",
+      "description": "Usage statistics or tracking information in JSON format"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the entry was first created"
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the entry was last modified"
+    },
+    {
+      "name": "content_hash",
+      "type": "VARCHAR",
+      "description": "Hash value representing the content's unique signature"
+    },
+    {
+      "name": "content_id",
+      "type": "VARCHAR",
+      "description": "Alternative identifier or reference for the content"
+    }
+  ]
+}

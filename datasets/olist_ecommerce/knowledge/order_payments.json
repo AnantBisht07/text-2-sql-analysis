@@ -1,0 +1,31 @@
+{
+  "table_name": "order_payments",
+  "table_description": "The order_payments table stores detailed information about payments made for orders. It includes data on payment methods, installment details, and payment values, enabling tracking and analysis of financial transactions associated with orders.",
+  "table_columns": [
+    {
+      "name": "order_id",
+      "type": "TEXT",
+      "description": "Unique identifier for the order associated with the payment."
+    },
+    {
+      "name": "payment_sequential",
+      "type": "BIGINT",
+      "description": "Sequential number indicating the order of payments for a specific order."
+    },
+    {
+      "name": "payment_type",
+      "type": "TEXT",
+      "description": "Type of payment method used (e.g., credit_card, debit_card, etc.)."
+    },
+    {
+      "name": "payment_installments",
+      "type": "BIGINT",
+      "description": "Number of installments in which the payment was divided."
+    },
+    {
+      "name": "payment_value",
+      "type": "DOUBLE PRECISION",
+      "description": "Monetary value of the payment."
+    }
+  ]
+}

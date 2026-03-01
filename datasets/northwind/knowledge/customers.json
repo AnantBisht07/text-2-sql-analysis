@@ -1,0 +1,61 @@
+{
+  "table_name": "customers",
+  "table_description": "Table containing 91 rows",
+  "table_columns": [
+    {
+      "name": "customer_id",
+      "type": "VARCHAR(5)",
+      "description": ""
+    },
+    {
+      "name": "company_name",
+      "type": "VARCHAR(40)",
+      "description": ""
+    },
+    {
+      "name": "contact_name",
+      "type": "VARCHAR(30)",
+      "description": ""
+    },
+    {
+      "name": "contact_title",
+      "type": "VARCHAR(30)",
+      "description": ""
+    },
+    {
+      "name": "address",
+      "type": "VARCHAR(60)",
+      "description": ""
+    },
+    {
+      "name": "city",
+      "type": "VARCHAR(15)",
+      "description": ""
+    },
+    {
+      "name": "region",
+      "type": "VARCHAR(15)",
+      "description": ""
+    },
+    {
+      "name": "postal_code",
+      "type": "VARCHAR(10)",
+      "description": ""
+    },
+    {
+      "name": "country",
+      "type": "VARCHAR(15)",
+      "description": ""
+    },
+    {
+      "name": "phone",
+      "type": "VARCHAR(24)",
+      "description": ""
+    },
+    {
+      "name": "fax",
+      "type": "VARCHAR(24)",
+      "description": ""
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "table_name": "products",
+  "table_description": "Table containing 77 rows",
+  "table_columns": [
+    {
+      "name": "product_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "product_name",
+      "type": "VARCHAR(40)",
+      "description": ""
+    },
+    {
+      "name": "supplier_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "category_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "quantity_per_unit",
+      "type": "VARCHAR(20)",
+      "description": ""
+    },
+    {
+      "name": "unit_price",
+      "type": "REAL",
+      "description": ""
+    },
+    {
+      "name": "units_in_stock",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "units_on_order",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "reorder_level",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "discontinued",
+      "type": "INTEGER",
+      "description": ""
+    }
+  ]
+}

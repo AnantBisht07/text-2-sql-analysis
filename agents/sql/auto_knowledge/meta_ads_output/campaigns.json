@@ -1,0 +1,66 @@
+{
+  "table_name": "campaigns",
+  "table_description": "The 'campaigns' table stores detailed information about marketing campaigns, including their objectives, budgets, and scheduling. It tracks the lifecycle of campaigns from creation to updates and synchronization, providing insights into their status and financials.",
+  "table_columns": [
+    {
+      "name": "campaign_id",
+      "type": "VARCHAR(50)",
+      "description": "Unique identifier for each campaign."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(500)",
+      "description": "The name or label assigned to the campaign."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(50)",
+      "description": "Current operational status of the campaign (e.g., PAUSED)."
+    },
+    {
+      "name": "objective",
+      "type": "VARCHAR(100)",
+      "description": "The primary goal or purpose of the campaign (e.g., OUTCOME_LEADS)."
+    },
+    {
+      "name": "daily_budget",
+      "type": "NUMERIC(15, 2)",
+      "description": "The allocated budget for the campaign per day."
+    },
+    {
+      "name": "lifetime_budget",
+      "type": "NUMERIC(15, 2)",
+      "description": "The total budget allocated for the campaign over its entire duration."
+    },
+    {
+      "name": "budget_remaining",
+      "type": "NUMERIC(15, 2)",
+      "description": "The remaining budget available for the campaign."
+    },
+    {
+      "name": "created_time",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the campaign was initially created."
+    },
+    {
+      "name": "updated_time",
+      "type": "TIMESTAMP",
+      "description": "Timestamp of the last update made to the campaign."
+    },
+    {
+      "name": "start_time",
+      "type": "TIMESTAMP",
+      "description": "Scheduled start time of the campaign."
+    },
+    {
+      "name": "stop_time",
+      "type": "TIMESTAMP",
+      "description": "Scheduled end time of the campaign."
+    },
+    {
+      "name": "synced_at",
+      "type": "TIMESTAMP",
+      "description": "Timestamp when the campaign data was last synchronized."
+    }
+  ]
+}

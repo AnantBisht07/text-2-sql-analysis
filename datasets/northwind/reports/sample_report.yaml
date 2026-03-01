@@ -1,0 +1,96 @@
+# Northwind Trading Company Business Report
+# Q4 1997 - Q2 1998 Executive Summary
+#
+# This report presents key findings from analysis of the Northwind
+# Trading Company database.
+
+report:
+  title: "Northwind Trading Company Business Review"
+  subtitle: "Performance Analysis 1996-1998"
+  prepared_for: "Executive Leadership Team"
+  prepared_by: "Business Analytics Department"
+  date: "2024-12-26"
+
+insights:
+  # =====================================================================
+  # EXECUTIVE SUMMARY (Simple - Single table queries)
+  # =====================================================================
+  
+  - id: "NW01"
+    statement: "The company processed a total of 830 orders during the analysis period."
+    expected_value: 830
+    value_type: "numeric"
+    complexity: "simple"
+    section: "Executive Summary"
+
+  - id: "NW02"
+    statement: "We serve 91 unique customers across multiple countries."
+    expected_value: 91
+    value_type: "numeric"
+    complexity: "simple"
+    section: "Executive Summary"
+
+  - id: "NW03"
+    statement: "Our product catalog contains 77 products."
+    expected_value: 77
+    value_type: "numeric"
+    complexity: "simple"
+    section: "Executive Summary"
+
+  - id: "NW04"
+    statement: "The company has 9 employees."
+    expected_value: 9
+    value_type: "numeric"
+    complexity: "simple"
+    section: "Executive Summary"
+
+  # =====================================================================
+  # MARKET & CATEGORY ANALYSIS (Medium - 2 table joins)
+  # =====================================================================
+  
+  - id: "NW05"
+    statement: "USA is our largest market with 13 customers."
+    expected_value: "USA"
+    value_type: "text"
+    complexity: "medium"
+    section: "Geographic Analysis"
+
+  - id: "NW06"
+    statement: "Beverages is our top-selling category by revenue."
+    expected_value: "Beverages"
+    value_type: "text"
+    complexity: "medium"
+    section: "Product Performance"
+
+  - id: "NW07"
+    statement: "We work with 29 suppliers globally."
+    expected_value: 29
+    value_type: "numeric"
+    complexity: "simple"
+    section: "Supply Chain"
+
+  # =====================================================================
+  # ADVANCED ANALYTICS (Complex - 3+ table joins)
+  # =====================================================================
+  
+  - id: "NW08"
+    statement: "Côte de Blaye is our highest revenue-generating product."
+    expected_value: "Côte de Blaye"
+    value_type: "text"
+    complexity: "complex"
+    section: "Product Performance"
+
+  - id: "NW09"
+    statement: "Margaret Peacock processed the most orders among all employees."
+    expected_value: "Margaret Peacock"
+    value_type: "text"
+    complexity: "complex"
+    section: "Employee Performance"
+
+  - id: "NW10"
+    statement: "Total revenue from all orders is approximately 1.35 million."
+    expected_value: 1354458.59
+    value_type: "numeric"
+    tolerance: 0.02
+    complexity: "complex"
+    section: "Revenue"

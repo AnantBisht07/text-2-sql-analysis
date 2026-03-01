@@ -1,0 +1,16 @@
+{
+  "table_name": "customer_demographics",
+  "table_description": "Table containing 0 rows",
+  "table_columns": [
+    {
+      "name": "customer_type_id",
+      "type": "VARCHAR(5)",
+      "description": ""
+    },
+    {
+      "name": "customer_desc",
+      "type": "TEXT",
+      "description": ""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "table_name": "territories",
+  "table_description": "Table containing 53 rows",
+  "table_columns": [
+    {
+      "name": "territory_id",
+      "type": "VARCHAR(20)",
+      "description": ""
+    },
+    {
+      "name": "territory_description",
+      "type": "VARCHAR(60)",
+      "description": ""
+    },
+    {
+      "name": "region_id",
+      "type": "SMALLINT",
+      "description": ""
+    }
+  ]
+}

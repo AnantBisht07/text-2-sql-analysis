@@ -1,0 +1,14 @@
+{
+  "dataset": "bird_california_schools",
+  "timestamp": "20251230_115531",
+  "log_directory": "/app/evaluation_logs/bird_california_schools_20251230_115531",
+  "statistics": {
+    "total_questions": 30,
+    "kb_hits": 0,
+    "tool_calls": 0,
+    "sql_generated": 30,
+    "sql_failures": 30,
+    "correct": 0
+  },
+  "accuracy": 0.0
+}

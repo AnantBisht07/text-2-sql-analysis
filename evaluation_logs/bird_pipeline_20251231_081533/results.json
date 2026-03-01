@@ -1,0 +1,58 @@
+{
+  "started_at": "2025-12-31T08:09:02.300246",
+  "steps": {
+    "knowledge": {
+      "success": false,
+      "error": "(psycopg.errors.UndefinedColumn) column \"question\" of relation \"bird_california_schools_knowledge\" does not exist\nLINE 2: ..._schools.bird_california_schools_knowledge (name, question, ...\n                                                             ^\n[SQL: \n                INSERT INTO bird_california_schools.bird_california_schools_knowledge (name, question, query, summary, notes)\n                VALUES (%(name)s, %(question)s, %(query)s, %(summary)s, %(notes)s)\n                ON CONFLICT DO NOTHING\n            ]\n[parameters: {'name': 'domain_knowledge', 'question': 'K-12 refers to grades 1 through 12 (Kindergarten to 12th grade)', 'query': '', 'summary': 'K-12 refers to grades 1 through 12 (Kindergarten to 12th grade)', 'notes': 'Auto-loaded from semantic model domain_knowledge'}]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+    },
+    "questions": {
+      "total": 5,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 5,
+      "correct": 0,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 11,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT COUNT(DISTINCT CDSCode) as school_count\nFROM bird_california_schools.frpm\nWHERE COALESCE(\"Enrollment (K-12)\", 0) + COALESCE(\"Enrollment (Ages 5-17)\", 0) > 500",
+          "pred_time_ms": 14.921426773071289,
+          "gold_time_ms": 80.90662956237793
+        },
+        {
+          "question_id": 12,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 17,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 23,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT DISTINCT\n  f.\"School Name\" as school_name,\n  CONCAT(s.street, ', ', s.city, ', ', s.state, ' ', s.zip) as full_street_address,\n  ABS(COALESCE(f.\"Enrollment (K-12)\", 0) - COALESCE(f.\"Enrollment ",
+          "pred_time_ms": 44.19827461242676,
+          "gold_time_ms": 44.10195350646973
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.0,
+    "correct": 0,
+    "total": 5
+  },
+  "success": true,
+  "completed_at": "2025-12-31T08:15:33.790486"
+}

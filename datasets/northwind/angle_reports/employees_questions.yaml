@@ -1,0 +1,52 @@
+insights:
+- complexity: simple
+  expected_value: 9.0
+  id: employees_001
+  section: Employee Analysis
+  statement: How many employees are there in the company?
+  value_type: numeric
+- complexity: simple
+  expected_value: 92.22222222222223
+  id: employees_002
+  section: Employee Analysis
+  statement: What is the average number of orders handled by each employee?
+  value_type: numeric
+- complexity: simple
+  expected_value: 0
+  id: employees_003
+  section: Employee Analysis
+  statement: How many employees report to each manager?
+  value_type: numeric
+- complexity: medium
+  expected_value: Nancy
+  id: employees_004
+  section: Employee Analysis
+  statement: Which employees handle orders from specific territories?
+  value_type: text
+- complexity: medium
+  expected_value: 8.0
+  id: employees_005
+  section: Employee Analysis
+  statement: What is the total freight cost handled by each employee?
+  value_type: numeric
+- complexity: medium
+  expected_value: Janet
+  id: employees_006
+  section: Employee Analysis
+  statement: Which employees have been with the company the longest?
+  value_type: text
+- complexity: complex
+  expected_value: Margaret
+  id: employees_009
+  section: Employee Analysis
+  statement: Which employees cover territories with the highest number of orders?
+  value_type: text
+- complexity: complex
+  expected_value: Andrew
+  id: employees_010
+  section: Employee Analysis
+  statement: What is the trend of orders handled by each employee over time?
+  value_type: text
+report:
+  subtitle: Performance, workload, territories, hierarchy
+  title: Employee Analysis Report

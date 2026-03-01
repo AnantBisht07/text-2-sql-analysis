@@ -1,0 +1,41 @@
+{
+  "table_name": "order_reviews",
+  "table_description": "The order_reviews table stores customer feedback and ratings for orders placed in an e-commerce system. It captures review scores, optional comments, and timestamps to track customer satisfaction and service quality over time.",
+  "table_columns": [
+    {
+      "name": "review_id",
+      "type": "TEXT",
+      "description": "Unique identifier for each review record"
+    },
+    {
+      "name": "order_id",
+      "type": "TEXT",
+      "description": "Identifier linking the review to a specific order"
+    },
+    {
+      "name": "review_score",
+      "type": "BIGINT",
+      "description": "Numerical rating (1-5) given by the customer"
+    },
+    {
+      "name": "review_comment_title",
+      "type": "TEXT",
+      "description": "Optional short title for the review comment"
+    },
+    {
+      "name": "review_comment_message",
+      "type": "TEXT",
+      "description": "Optional detailed feedback message from the customer"
+    },
+    {
+      "name": "review_creation_date",
+      "type": "TEXT",
+      "description": "Date when the review was initially created"
+    },
+    {
+      "name": "review_answer_timestamp",
+      "type": "TEXT",
+      "description": "Exact timestamp when the review was submitted/answered"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "started_at": "2026-01-05T08:36:00.973695",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 10,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 10,
+      "correct": 3,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT COUNT(*) as count_of_schools\nFROM bird_california_schools.schools s\nJOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds\nWHERE sat.avgscrmath > 400 AND s.virtual = 'F'",
+          "pred_time_ms": 7.289409637451172,
+          "gold_time_ms": 6.840229034423828
+        },
+        {
+          "question_id": 11,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT cdscode AS school_code\nFROM bird_california_schools.frpm\nWHERE (\"Enrollment (K-12)\" + \"Enrollment (Ages 5-17)\") > 500",
+          "pred_time_ms": 15.192508697509766,
+          "gold_time_ms": 68.65501403808594
+        },
+        {
+          "question_id": 12,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT MAX(f.\"Free Meal Count (Ages 5-17)\" / NULLIF(f.\"Enrollment (Ages 5-17)\", 0)) AS highest_eligible_free_rate\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.frpm f ON s.cds = f.cdscode\nWHERE s.numge1500::float / NULLIF(s.numtsttakr, 0) > 0.3",
+          "pred_time_ms": 3.672361373901367,
+          "gold_time_ms": 4.010915756225586
+        },
+        {
+          "question_id": 17,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT \n    ROW_NUMBER() OVER (ORDER BY s.avgscrwrite DESC) AS rank,\n    s.sname AS school,\n    sc.charternum\nFROM bird_california_schools.satscores s\nLEFT JOIN bird_california_schools.schools sc ON s.cds = sc.cdscode\nWHERE s.avgscrwrite > 499\nAND s.rtype = 'S'  -- School records only\nORDER BY s.avgscrwrite DESC",
+          "pred_time_ms": 4.658937454223633,
+          "gold_time_ms": 5.77235221862793
+        },
+        {
+          "question_id": 23,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT \n    f.\"School Name\" AS school_name,\n    CONCAT(s.street, ', ', s.city, ', ', s.state, ' ', s.zip) AS full_street_address\nFROM bird_california_schools.frpm f\nJOIN bird_california_schools.schools s ON f.cdscode = s.cdscode\nWHERE (f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\") > 30",
+          "pred_time_ms": 47.12843894958496,
+          "gold_time_ms": 38.53654861450195
+        },
+        {
+          "question_id": 24,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT DISTINCT s.sname AS school_name\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.frpm f ON s.cds = f.cdscode\nWHERE (f.\"Free Meal Count (K-12)\" / NULLIF(f.\"Enrollment (K-12)\", 0)) > 0.1\nAND s.numge1500 >= 1\nAND s.rtype = 'S'\nAND s.sname IS NOT NULL",
+          "pred_time_ms": 7.864475250244141,
+          "gold_time_ms": 5.505561828613281
+        },
+        {
+          "question_id": 25,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT s.sname AS school_name, sc.fundingtype\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.schools sc ON s.cds = sc.cdscode\nWHERE s.cname = 'Riverside'\nAND s.avgscrmath > 400\nAND s.rtype = 'S'\nAND s.sname IS NOT NULL",
+          "pred_time_ms": 3.987550735473633,
+          "gold_time_ms": 4.2247772216796875
+        },
+        {
+          "question_id": 26,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT \n    f.\"School Name\" AS school_name,\n    CONCAT(s.street, ', ', s.city, ', ', s.state, ' ', s.zip) AS full_communication_address\nFROM bird_california_schools.frpm f\nJOIN bird_california_schools.schools s ON f.cdscode = s.cdscode\nWHERE f.\"County Name\" = 'Monterey'\nAND f.\"School Type\" = 'High Schools (Public)'\nAND f.\"FRPM Count (Ages 5-17)\" > 800",
+          "pred_time_ms": 5.77998161315918,
+          "gold_time_ms": 10.862350463867188
+        },
+        {
+          "question_id": 27,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 28,
+          "status": "no_sql",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.3,
+    "correct": 3,
+    "total": 10
+  },
+  "success": true,
+  "completed_at": "2026-01-05T09:02:30.956064"
+}

@@ -1,0 +1,34 @@
+insights:
+- complexity: simple
+  expected_value: 99441.0
+  id: sales_001
+  section: Sales Analysis
+  statement: How many orders were placed?
+  value_type: numeric
+- complexity: simple
+  expected_value: 120.65373901477311
+  id: sales_002
+  section: Sales Analysis
+  statement: What is the average price of products sold?
+  value_type: numeric
+- complexity: simple
+  expected_value: 16008872.119998764
+  id: sales_003
+  section: Sales Analysis
+  statement: What is the total revenue generated?
+  value_type: numeric
+- complexity: medium
+  expected_value: cama_mesa_banho
+  id: sales_004
+  section: Sales Analysis
+  statement: Which product category has the highest number of orders?
+  value_type: text
+- complexity: medium
+  expected_value: credit_card
+  id: sales_007
+  section: Sales Analysis
+  statement: Which payment type is most commonly used?
+  value_type: text
+report:
+  subtitle: Revenue, orders, and product performance analysis
+  title: Sales Analysis Report

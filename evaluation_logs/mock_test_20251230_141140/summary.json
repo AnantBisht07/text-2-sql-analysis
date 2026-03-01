@@ -1,0 +1,14 @@
+{
+  "dataset": "mock_test",
+  "timestamp": "20251230_141140",
+  "log_directory": "C:\\Users\\user\\OneDrive\\Documents\\AgentOS\\agentos-railway\\evaluation_logs\\mock_test_20251230_141140",
+  "statistics": {
+    "total_questions": 1,
+    "kb_hits": 1,
+    "tool_calls": 0,
+    "sql_generated": 1,
+    "sql_failures": 0,
+    "correct": 1
+  },
+  "accuracy": 100.0
+}

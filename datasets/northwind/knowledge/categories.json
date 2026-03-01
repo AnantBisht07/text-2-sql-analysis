@@ -1,0 +1,26 @@
+{
+  "table_name": "categories",
+  "table_description": "Table containing 8 rows",
+  "table_columns": [
+    {
+      "name": "category_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "category_name",
+      "type": "VARCHAR(15)",
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "description": ""
+    },
+    {
+      "name": "picture",
+      "type": "BYTEA",
+      "description": ""
+    }
+  ]
+}

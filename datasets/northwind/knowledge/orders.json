@@ -1,0 +1,76 @@
+{
+  "table_name": "orders",
+  "table_description": "Table containing 830 rows",
+  "table_columns": [
+    {
+      "name": "order_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "customer_id",
+      "type": "VARCHAR(5)",
+      "description": ""
+    },
+    {
+      "name": "employee_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "order_date",
+      "type": "DATE",
+      "description": ""
+    },
+    {
+      "name": "required_date",
+      "type": "DATE",
+      "description": ""
+    },
+    {
+      "name": "shipped_date",
+      "type": "DATE",
+      "description": ""
+    },
+    {
+      "name": "ship_via",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "freight",
+      "type": "REAL",
+      "description": ""
+    },
+    {
+      "name": "ship_name",
+      "type": "VARCHAR(40)",
+      "description": ""
+    },
+    {
+      "name": "ship_address",
+      "type": "VARCHAR(60)",
+      "description": ""
+    },
+    {
+      "name": "ship_city",
+      "type": "VARCHAR(15)",
+      "description": ""
+    },
+    {
+      "name": "ship_region",
+      "type": "VARCHAR(15)",
+      "description": ""
+    },
+    {
+      "name": "ship_postal_code",
+      "type": "VARCHAR(10)",
+      "description": ""
+    },
+    {
+      "name": "ship_country",
+      "type": "VARCHAR(15)",
+      "description": ""
+    }
+  ]
+}

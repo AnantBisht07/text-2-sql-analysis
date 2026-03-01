@@ -1,0 +1,61 @@
+{
+  "table_name": "satscores",
+  "table_description": "The satscores table stores SAT test score data for schools and districts, including average scores in reading, math, and writing, along with enrollment and test participation numbers. It appears to cover educational institutions in California (based on Alameda County sample data) and tracks performance metrics for analysis.",
+  "table_columns": [
+    {
+      "name": "cds",
+      "type": "TEXT",
+      "description": "California Department of Education school/district code"
+    },
+    {
+      "name": "rtype",
+      "type": "TEXT",
+      "description": "Record type (e.g., 'D' for district, 'S' for school)"
+    },
+    {
+      "name": "sname",
+      "type": "TEXT",
+      "description": "School name (null for district records)"
+    },
+    {
+      "name": "dname",
+      "type": "TEXT",
+      "description": "District name"
+    },
+    {
+      "name": "cname",
+      "type": "TEXT",
+      "description": "County name"
+    },
+    {
+      "name": "enroll12",
+      "type": "BIGINT",
+      "description": "Grade 12 enrollment count"
+    },
+    {
+      "name": "numtsttakr",
+      "type": "BIGINT",
+      "description": "Number of test takers"
+    },
+    {
+      "name": "avgscrread",
+      "type": "BIGINT",
+      "description": "Average reading score"
+    },
+    {
+      "name": "avgscrmath",
+      "type": "BIGINT",
+      "description": "Average math score"
+    },
+    {
+      "name": "avgscrwrite",
+      "type": "BIGINT",
+      "description": "Average writing score"
+    },
+    {
+      "name": "numge1500",
+      "type": "BIGINT",
+      "description": "Number of students scoring 1500 or higher"
+    }
+  ]
+}

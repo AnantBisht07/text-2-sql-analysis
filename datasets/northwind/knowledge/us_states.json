@@ -1,0 +1,26 @@
+{
+  "table_name": "us_states",
+  "table_description": "Table containing 51 rows",
+  "table_columns": [
+    {
+      "name": "state_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "state_name",
+      "type": "VARCHAR(100)",
+      "description": ""
+    },
+    {
+      "name": "state_abbr",
+      "type": "VARCHAR(2)",
+      "description": ""
+    },
+    {
+      "name": "state_region",
+      "type": "VARCHAR(50)",
+      "description": ""
+    }
+  ]
+}

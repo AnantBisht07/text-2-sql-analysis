@@ -1,0 +1,105 @@
+version: '3.8'
+
+services:
+  # =========================================
+  # Doltgres Database (Version-Controlled PostgreSQL)
+  # =========================================
+  doltgres:
+    image: dolthub/doltgresql:latest
+    container_name: doltgres-production
+    ports:
+      - "5432:5432"  # Use standard PostgreSQL port
+    environment:
+      DOLT_PASSWORD: ${DB_PASSWORD:-password}
+      DOLT_USER: ${DB_USER:-postgres}
+      # Data directory for version control storage
+      DOLT_DATA_DIR: /var/lib/doltgres
+    volumes:
+      # Persist Doltgres data (includes .dolt version control)
+      - doltgres_data:/var/lib/doltgres
+      # Mount initialization scripts (optional)
+      - ./scripts/create_analytics_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U ${DB_USER:-postgres} -d postgres -c 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # =========================================
+  # Text2SQL Application
+  # =========================================
+  text2sql-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: text2sql-app
+    ports:
+      - "8001:8000"
+    environment:
+      # Database connection (now points to Doltgres)
+      DB_HOST: doltgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      DB_NAME: ${DB_NAME:-postgres}
+      DB_DATABASE: ${DB_NAME:-postgres}
+
+      # Application settings
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+
+      # MCP settings
+      OA_JWT_SECRET_KEY: ${OA_JWT_SECRET_KEY}
+      MCP_SERVER_URL: ${MCP_SERVER_URL}
+    depends_on:
+      doltgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app-network
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # =========================================
+  # AgentOS (Agno Cloud UI Interface)
+  # =========================================
+  agent-os-1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agent-os-1
+    ports:
+      - "8000:7777"
+    environment:
+      # Database connection (now points to Doltgres)
+      DB_HOST: doltgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      DB_NAME: ${DB_NAME:-postgres}
+      DB_DATABASE: ${DB_NAME:-postgres}
+
+      # AgentOS settings
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+
+      # MCP integration
+      OA_JWT_SECRET_KEY: ${OA_JWT_SECRET_KEY}
+      MCP_SERVER_URL: ${MCP_SERVER_URL}
+    depends_on:
+      doltgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app-network
+    command: python app/main.py
+
+volumes:
+  doltgres_data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

@@ -1,0 +1,51 @@
+{
+  "table_name": "products",
+  "table_description": "This table stores product information for an e-commerce platform, including details about product categories, dimensions, weights, and descriptive metadata. It serves as a central repository for product attributes used in inventory management, order fulfillment, and customer-facing product displays.",
+  "table_columns": [
+    {
+      "name": "product_id",
+      "type": "TEXT",
+      "description": "Unique identifier for each product"
+    },
+    {
+      "name": "product_category_name",
+      "type": "TEXT",
+      "description": "Category or classification of the product"
+    },
+    {
+      "name": "product_name_lenght",
+      "type": "DOUBLE PRECISION",
+      "description": "Length of the product name (in characters)"
+    },
+    {
+      "name": "product_description_lenght",
+      "type": "DOUBLE PRECISION",
+      "description": "Length of the product description (in characters)"
+    },
+    {
+      "name": "product_photos_qty",
+      "type": "DOUBLE PRECISION",
+      "description": "Number of photos available for the product"
+    },
+    {
+      "name": "product_weight_g",
+      "type": "DOUBLE PRECISION",
+      "description": "Weight of the product in grams"
+    },
+    {
+      "name": "product_length_cm",
+      "type": "DOUBLE PRECISION",
+      "description": "Length dimension of the product in centimeters"
+    },
+    {
+      "name": "product_height_cm",
+      "type": "DOUBLE PRECISION",
+      "description": "Height dimension of the product in centimeters"
+    },
+    {
+      "name": "product_width_cm",
+      "type": "DOUBLE PRECISION",
+      "description": "Width dimension of the product in centimeters"
+    }
+  ]
+}

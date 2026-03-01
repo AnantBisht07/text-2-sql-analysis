@@ -1,0 +1,281 @@
+{
+  "evaluation": {
+    "dataset": "california_schools",
+    "dialect": "postgresql",
+    "timestamp": "2025-12-30T11:45:56.255530",
+    "use_evidence": false,
+    "log_directory": "/app/evaluation_logs/bird_california_schools_20251230_111008"
+  },
+  "metrics": {
+    "total_questions": 30,
+    "overall": {
+      "ex_accuracy": 0.0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "correct_count": 0
+    },
+    "by_difficulty": {
+      "simple": {
+        "count": 8,
+        "ex": 0.0,
+        "soft_f1": 0.0
+      },
+      "moderate": {
+        "count": 17,
+        "ex": 0.0,
+        "soft_f1": 0.0
+      },
+      "challenging": {
+        "count": 5,
+        "ex": 0.0,
+        "soft_f1": 0.0
+      }
+    },
+    "errors": {
+      "count": 14,
+      "percentage": 46.666666666666664
+    }
+  },
+  "results": [
+    {
+      "question_id": 5,
+      "difficulty": "simple",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 11,
+      "difficulty": "simple",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 12,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 17,
+      "difficulty": "simple",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 23,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 24,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 25,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 26,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 27,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 28,
+      "difficulty": "challenging",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 31,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 32,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 37,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 36,
+      "difficulty": "challenging",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 39,
+      "difficulty": "simple",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 40,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 41,
+      "difficulty": "simple",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 45,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 46,
+      "difficulty": "simple",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 47,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 48,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 50,
+      "difficulty": "simple",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 62,
+      "difficulty": "challenging",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 72,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 77,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 79,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": true
+    },
+    {
+      "question_id": 82,
+      "difficulty": "simple",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 83,
+      "difficulty": "challenging",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 85,
+      "difficulty": "moderate",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    },
+    {
+      "question_id": 87,
+      "difficulty": "challenging",
+      "ex": 0,
+      "soft_f1": 0.0,
+      "r_ves": 0.0,
+      "is_error": false
+    }
+  ]
+}

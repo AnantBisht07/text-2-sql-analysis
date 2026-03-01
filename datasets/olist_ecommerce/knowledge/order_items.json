@@ -1,0 +1,41 @@
+{
+  "table_name": "order_items",
+  "table_description": "The order_items table stores detailed information about individual items within customer orders. It tracks product details, seller information, pricing, and shipping deadlines for each item in an order.",
+  "table_columns": [
+    {
+      "name": "order_id",
+      "type": "TEXT",
+      "description": "Unique identifier for the order to which the item belongs."
+    },
+    {
+      "name": "order_item_id",
+      "type": "BIGINT",
+      "description": "Sequential identifier for the item within its order."
+    },
+    {
+      "name": "product_id",
+      "type": "TEXT",
+      "description": "Unique identifier for the product included in the order."
+    },
+    {
+      "name": "seller_id",
+      "type": "TEXT",
+      "description": "Unique identifier for the seller providing the product."
+    },
+    {
+      "name": "shipping_limit_date",
+      "type": "TEXT",
+      "description": "The latest date and time by which the seller must ship the item."
+    },
+    {
+      "name": "price",
+      "type": "DOUBLE PRECISION",
+      "description": "The price of the product as listed in the order."
+    },
+    {
+      "name": "freight_value",
+      "type": "DOUBLE PRECISION",
+      "description": "The shipping cost associated with the item."
+    }
+  ]
+}

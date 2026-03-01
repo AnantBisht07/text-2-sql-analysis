@@ -1,0 +1,298 @@
+{
+  "started_at": "2026-01-05T13:07:42.924906",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 15,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 15,
+      "correct": 1,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 11,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT cdscode AS school_code \nFROM bird_california_schools.frpm \nWHERE (\"Enrollment (K-12)\" + \"Enrollment (Ages 5-17)\") > 500 \nORDER BY school_code \nLIMIT 50",
+          "pred_time_ms": 4.302024841308594,
+          "gold_time_ms": 65.69051742553711
+        },
+        {
+          "question_id": 12,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT MAX(f.\"Free Meal Count (Ages 5-17)\" / NULLIF(f.\"Enrollment (Ages 5-17)\", 0)) AS highest_eligible_free_rate \nFROM bird_california_schools.satscores s \nJOIN bird_california_schools.frpm f ON s.cds = f.cdscode \nWHERE s.numge1500::float / NULLIF(s.numtsttakr, 0) > 0.3",
+          "pred_time_ms": 3.8890838623046875,
+          "gold_time_ms": 3.699064254760742
+        },
+        {
+          "question_id": 17,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT ROW_NUMBER() OVER (ORDER BY sat.avgscrwrite DESC) AS rank, \n       s.school AS school_name, \n       sat.avgscrwrite AS writing_score, \n       s.charternum AS charter_number \nFROM bird_california_schools.schools s \nJOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds \nWHERE sat.avgscrwrite > 499 \n  AND s.charternum IS NOT NULL \n  AND sat.rtype = 'S' \nORDER BY sat.avgscrwrite DESC \nLIMIT 50",
+          "pred_time_ms": 5.815267562866211,
+          "gold_time_ms": 6.353139877319336
+        },
+        {
+          "question_id": 23,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 24,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT DISTINCT f.\"School Name\" AS school_name\nFROM bird_california_schools.frpm f\nJOIN bird_california_schools.satscores s ON f.cdscode = s.cds\nWHERE f.\"Free Meal Count (K-12)\" / NULLIF(f.\"Enrollment (K-12)\", 0) > 0.1\n  AND s.numge1500 > 0\n  AND f.\"School Name\" IS NOT NULL\nORDER BY f.\"School Name\"\nLIMIT 50",
+          "pred_time_ms": 6.272554397583008,
+          "gold_time_ms": 6.037473678588867
+        },
+        {
+          "question_id": 25,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT s.sname AS school_name, s2.fundingtype \nFROM bird_california_schools.satscores s \nJOIN bird_california_schools.schools s2 ON s.cds = s2.cdscode \nWHERE s.cname = 'Riverside' \n  AND s.sname IS NOT NULL \n  AND s.rtype = 'S' \nORDER BY s.sname \nLIMIT 50",
+          "pred_time_ms": 4.0798187255859375,
+          "gold_time_ms": 3.409147262573242
+        },
+        {
+          "question_id": 26,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 27,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT s.school AS school_name, \n       sat.avgscrwrite AS writing_score, \n       s.phone AS communication_number \nFROM bird_california_schools.schools s \nJOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds \nWHERE (s.opendate > '1991-12-31' OR (s.closeddate IS NOT NULL AND s.closeddate < '2000-01-01')) \n  AND sat.avgscrwrite IS NOT NULL \n  AND sat.rtype = 'S' \nORDER BY sat.avgscrwrite DESC \nLIMIT 50",
+          "pred_time_ms": 6.65593147277832,
+          "gold_time_ms": 48.13861846923828
+        },
+        {
+          "question_id": 28,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 31,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "WITH ranked_schools AS (\n  SELECT \"School Name\", \n         \"Enrollment (K-12)\", \n         \"Free Meal Count (K-12)\",\n         ROW_NUMBER() OVER (ORDER BY \"Enrollment (K-12)\" DESC) AS enrollment_rank\n  FROM bird_california_schools.frpm \n  WHERE \"School Name\" IS NOT NULL \n    AND \"Enrollment (K-12)\" IS NOT NULL\n    AND \"Free Meal Count (K-12)\" IS NOT NULL\n)\nSELECT \"School Name\", \n       \"Enrollment (K-12)\",\n       \"Free Meal Count (K-12)\",\n       \"Free Meal Count (K-12)\" / \"Enrollment (K-12)\" AS eligible_free_rate,\n       enrollment_rank\nFROM ranked_schools\nWHERE enrollment_rank IN (10, 11)\nORDER BY enrollment_rank",
+          "pred_time_ms": 6.725072860717773,
+          "gold_time_ms": 3.627777099609375
+        },
+        {
+          "question_id": 32,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 37,
+          "status": "sql_error",
+          "error": "syntax error at or near \">\"\nLINE 12: </invoke>\n                 ^",
+          "correct": false
+        },
+        {
+          "question_id": 36,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 39,
+          "status": "error",
+          "error": "Connection error.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.06666666666666667,
+    "correct": 1,
+    "total": 15
+  },
+  "success": true,
+  "learnings": [
+    {
+      "question_id": 5,
+      "failure_type": "no_sql",
+      "pattern_name": "negative_boolean_translation",
+      "rule": "When encountering terms like 'exclusively' or 'only', check if they map to specific filter values in the schema documentation. Don't assume the obvious boolean translation.",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "pattern": "negative_boolean_translation",
+          "examples": [
+            {
+              "natural_language": "exclusively virtual",
+              "sql_translation": "Virtual = 'F'",
+              "explanation": "In this schema, 'F' indicates exclusively virtual schools, contrary to what might be intuitively expected"
+            }
+          ],
+          "key_points": [
+            "Check schema documentation for specific boolean encodings",
+            "Don't assume intuitive true/false mappings",
+            "Terms like 'exclusively' and 'only' often need special handling",
+            "Verify boolean logic with sample data when possible"
+          ]
+        }
+      }
+    },
+    {
+      "question_id": 11,
+      "pattern_name": "validate_key_relationships",
+      "rule": "Before querying identifier columns, check if they require JOINs with reference tables to establish proper relationships between entities",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "name": "Table Relationship Validation",
+          "check": [
+            "1. Identify ID/code columns in the query",
+            "2. Check which tables contain these ID columns",
+            "3. Add necessary JOINs between tables that share ID relationships",
+            "4. Use table aliases (T1, T2) for clarity when joining"
+          ],
+          "common_mistake": "Querying ID columns directly from child tables without joining to their parent/reference tables",
+          "example": {
+            "wrong": "SELECT code FROM child_table",
+            "correct": "SELECT t2.code FROM parent_table t1 JOIN child_table t2 ON t1.code = t2.code"
+          }
+        }
+      }
+    },
+    {
+      "question_id": 17,
+      "pattern_name": "scoring_rank_vs_row",
+      "rule": "Use RANK() instead of ROW_NUMBER() when ranking entities by performance metrics or scores where ties are possible and meaningful",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "name": "Ranking Score Data",
+          "context": "When ranking entities based on score/performance metrics",
+          "rule": "Prefer RANK() over ROW_NUMBER() because:\n- Multiple entities can legitimately have the same score\n- Ties should receive the same rank\n- ROW_NUMBER forces artificial ordering between tied scores",
+          "examples": {
+            "good": "RANK() OVER (ORDER BY score DESC)",
+            "bad": "ROW_NUMBER() OVER (ORDER BY score DESC)"
+          },
+          "exceptions": "Use ROW_NUMBER when you specifically need unique sequential numbers or when ties are impossible by design"
+        }
+      }
+    },
+    {
+      "question_id": 24,
+      "pattern_name": "numeric_division_precision",
+      "rule": "When calculating percentages or ratios with division, explicitly CAST dividend and/or divisor to REAL/FLOAT/DECIMAL to ensure decimal precision is maintained.",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "name": "Numeric Division Precision",
+          "problem": "Integer division can truncate decimal results when calculating percentages/ratios",
+          "solution": "Use CAST(column AS REAL/FLOAT) for at least one operand in division",
+          "example": {
+            "incorrect": "col1 / col2 > 0.1",
+            "correct": "CAST(col1 AS REAL) / col2 > 0.1"
+          },
+          "explanation": "Integer division truncates decimals. Casting ensures decimal precision is maintained when calculating percentages or ratios."
+        }
+      }
+    },
+    {
+      "question_id": 25,
+      "pattern_name": "aggregate_of_aggregates",
+      "rule": "For 'average of averages' calculations:\n1. Use GROUP BY for the grouping fields\n2. Calculate as SUM(avg_field)/COUNT(distinct_key) in HAVING\n3. Cast as needed for numeric comparisons\n4. Use NULLIF to prevent divide by zero",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "name": "Average of Averages Pattern",
+          "description": "When question asks for 'average of average/mean values':",
+          "template": "SELECT {group_cols}\nFROM {table}\nGROUP BY {group_cols}\nHAVING CAST(SUM({avg_field}) AS REAL) / NULLIF(COUNT(DISTINCT {key}), 0) {operator} {threshold}",
+          "key_points": [
+            "Don't use simple AVG on averaged fields",
+            "Need explicit SUM/COUNT calculation",
+            "Use CAST for numeric comparison",
+            "Include NULLIF for divide by zero protection",
+            "Put calculation in HAVING not WHERE"
+          ]
+        }
+      }
+    },
+    {
+      "question_id": 26,
+      "failure_type": "no_sql",
+      "pattern_name": "address_field_composition",
+      "rule": "For queries requesting full addresses or complete location information, identify tables with address components and SELECT each component column explicitly rather than looking for a single 'full address' column",
+      "suggestion": {
+        "type": "pattern",
+        "content": "# Address Component Pattern\n\nWhen a question asks for a complete/full address:\n\n1. Look for tables containing location data (often suffixed with 'address', 'location', or institution tables)\n2. Common address columns to combine:\n   - Street/Address Line 1\n   - City\n   - State\n   - ZIP/Postal Code\n3. SELECT each component separately rather than looking for a pre-combined address\n4. Consider using CONCAT() if a single string output is needed\n\nExample columns:\n- Street, City, State, Zip\n- Address_Line_1, Municipality, Region, PostalCode\n- Location_Street, Location_City, Location_State, Location_ZIP"
+      }
+    },
+    {
+      "question_id": 27,
+      "pattern_name": "date_year_comparison",
+      "rule": "When a question asks about years without mentioning specific dates, use date extraction functions (like TO_CHAR(...'YYYY')) to compare just the year component rather than doing full date comparisons.",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "title": "Year-Only Date Comparisons",
+          "problem": "Direct date comparisons (e.g., `date > '1991-12-31'`) will incorrectly handle year-based requirements",
+          "solution": "Extract year using TO_CHAR(date_column, 'YYYY') when only year precision is needed",
+          "examples": [
+            {
+              "wrong": "WHERE open_date > '1991-12-31'",
+              "correct": "WHERE TO_CHAR(open_date, 'YYYY') > '1991'"
+            }
+          ],
+          "when_to_use": "When question asks about years without specifying exact dates"
+        }
+      }
+    },
+    {
+      "question_id": 28,
+      "failure_type": "no_sql",
+      "pattern_name": "subquery_average_comparison",
+      "rule": "When comparing values to an average: 1) Calculate the per-row value 2) Calculate average in subquery with same joins/filters 3) Compare row value to subquery result",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "name": "Compare to Filtered Average",
+          "structure": [
+            "SELECT cols FROM table1 t1",
+            "JOIN table2 t2 ON t1.id = t2.id",
+            "WHERE computed_value > (",
+            "  SELECT AVG(same_computation)",
+            "  FROM table1 t3",
+            "  JOIN table2 t4 ON t3.id = t4.id",
+            "  WHERE same_filters",
+            ")"
+          ],
+          "key_points": [
+            "Subquery must compute average using same formula as main query",
+            "Subquery needs same joins and filters as main query",
+            "Use different table aliases in subquery to avoid conflicts",
+            "Computed value appears both in WHERE clause and subquery"
+          ]
+        }
+      }
+    },
+    {
+      "question_id": 36,
+      "failure_type": "no_sql",
+      "pattern_name": "multi_admin_full_name_pattern",
+      "rule": "When asked about 'full names' of administrators/people and the schema shows multiple numbered name columns (e.g. Name1, Name2, etc), include ALL name components in the SELECT clause since they represent different individuals.",
+      "suggestion": {
+        "type": "pattern",
+        "content": "### Multiple Administrator Pattern\n- When schema has numbered administrator fields (AdmName1, AdmName2, etc)\n- And question asks about administrator(s)\n- Then:\n  1. Include ALL admin name fields in SELECT\n  2. Join administrative table with metrics table\n  3. Use appropriate aggregation/sorting on metrics\n  4. Handle NULL values appropriately with NULLS LAST"
+      }
+    }
+  ],
+  "completed_at": "2026-01-05T13:58:27.549833"
+}

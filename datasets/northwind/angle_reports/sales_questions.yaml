@@ -1,0 +1,46 @@
+insights:
+- complexity: simple
+  expected_value: 830.0
+  id: sales_001
+  section: Sales Analysis
+  statement: How many orders were placed in total?
+  value_type: numeric
+- complexity: simple
+  expected_value: 23.812993039443157
+  id: sales_002
+  section: Sales Analysis
+  statement: What is the average quantity of products ordered per order?
+  value_type: numeric
+- complexity: simple
+  expected_value: 89.0
+  id: sales_003
+  section: Sales Analysis
+  statement: How many distinct customers have placed orders?
+  value_type: numeric
+- complexity: medium
+  expected_value: 1.0
+  id: sales_004
+  section: Sales Analysis
+  statement: Which product category has the highest total revenue?
+  value_type: numeric
+- complexity: medium
+  expected_value: 4.0
+  id: sales_006
+  section: Sales Analysis
+  statement: Which employee has processed the most orders?
+  value_type: numeric
+- complexity: complex
+  expected_value: Côte de Blaye
+  id: sales_008
+  section: Sales Analysis
+  statement: What are the top 3 products by revenue, including their category information?
+  value_type: text
+- complexity: complex
+  expected_value: ALFKI
+  id: sales_009
+  section: Sales Analysis
+  statement: Which customers have not placed any orders in the last 6 months?
+  value_type: text
+report:
+  subtitle: Revenue, orders, and product performance analysis
+  title: Sales Analysis Report

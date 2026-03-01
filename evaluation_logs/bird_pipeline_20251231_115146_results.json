@@ -1,0 +1,65 @@
+{
+  "started_at": "2025-12-31T11:39:15.740556",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 5,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 5,
+      "correct": 2,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT COUNT(DISTINCT s.CDSCode) AS number_of_schools\nFROM bird_california_schools.schools s\nJOIN bird_california_schools.satscores st ON s.CDSCode = st.cds\nWHERE st.AvgScrMath > 400 \nAND s.Virtual = ",
+          "pred_time_ms": 6.687641143798828,
+          "gold_time_ms": 8.101701736450195
+        },
+        {
+          "question_id": 11,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT CDSCode\nFROM bird_california_schools.frpm\nWHERE COALESCE(\"Enrollment (K-12)\", 0) + COALESCE(\"Enrollment (Ages 5-17)\", 0) > 500\nORDER BY CDSCode",
+          "pred_time_ms": 20.5080509185791,
+          "gold_time_ms": 51.62620544433594
+        },
+        {
+          "question_id": 12,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT MAX(f.\"Free Meal Count (Ages 5-17)\"::float / NULLIF(f.\"Enrollment (Ages 5-17)\", 0)) AS highest_eligible_free_rate_5_17\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.frpm",
+          "pred_time_ms": 4.851341247558594,
+          "gold_time_ms": 3.961801528930664
+        },
+        {
+          "question_id": 17,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT \n    s.sname AS school_name,\n    sch.charternum AS charter_number,\n    s.AvgScrWrite AS average_writing_score\nFROM bird_california_schools.satscores s\nJOIN bird_california_schools.schools sch O",
+          "pred_time_ms": 5.911827087402344,
+          "gold_time_ms": 5.959510803222656
+        },
+        {
+          "question_id": 23,
+          "status": "error",
+          "error": "Provider returned error",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.4,
+    "correct": 2,
+    "total": 5
+  },
+  "success": true,
+  "completed_at": "2025-12-31T11:51:46.648151"
+}

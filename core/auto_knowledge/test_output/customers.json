@@ -1,0 +1,31 @@
+{
+  "table_name": "customers",
+  "table_description": "The 'customers' table stores information about customers, including their unique identifiers, location details such as zip code, city, and state. This table is essential for managing customer data and supporting location-based analysis.",
+  "table_columns": [
+    {
+      "name": "customer_id",
+      "type": "TEXT",
+      "description": "A unique identifier for each customer record, typically used for internal tracking."
+    },
+    {
+      "name": "customer_unique_id",
+      "type": "TEXT",
+      "description": "A unique identifier that distinguishes each customer, often used for external references or integrations."
+    },
+    {
+      "name": "customer_zip_code_prefix",
+      "type": "BIGINT",
+      "description": "The prefix of the customer's zip code, which helps in identifying the geographical region."
+    },
+    {
+      "name": "customer_city",
+      "type": "TEXT",
+      "description": "The city where the customer is located, useful for regional analysis and logistics."
+    },
+    {
+      "name": "customer_state",
+      "type": "TEXT",
+      "description": "The state where the customer resides, important for broader geographical categorization."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "migration_date": "2026-02-04T14:55:17.077272",
+  "tables_migrated": [
+    {
+      "table": "ai.agno_docs",
+      "collection": "agno_docs_vectors",
+      "vectors_migrated": 0,
+      "status": "success_empty"
+    },
+    {
+      "table": "ai.deep_knowledge",
+      "collection": "deep_knowledge_vectors",
+      "vectors_migrated": 0,
+      "status": "success_empty"
+    },
+    {
+      "table": "ai.research_snapshots",
+      "collection": "research_snapshots_vectors",
+      "vectors_migrated": 0,
+      "status": "success_empty"
+    },
+    {
+      "table": "ai.sql_agent_knowledge",
+      "collection": "sql_agent_knowledge_vectors",
+      "vectors_migrated": 0,
+      "status": "success_empty"
+    },
+    {
+      "table": "olist_ecommerce.olist_ecommerce_knowledge",
+      "collection": "olist_ecommerce_knowledge_vectors",
+      "vectors_migrated": 0,
+      "status": "success_empty"
+    }
+  ],
+  "total_vectors_migrated": 0,
+  "errors": []
+}

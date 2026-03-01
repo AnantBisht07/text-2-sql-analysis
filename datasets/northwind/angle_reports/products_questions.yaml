@@ -1,0 +1,53 @@
+insights:
+- complexity: simple
+  expected_value: 3119.0
+  id: products_001
+  section: Product Analysis
+  statement: How many products are currently in stock?
+  value_type: numeric
+- complexity: simple
+  expected_value: 28.83389609200614
+  id: products_002
+  section: Product Analysis
+  statement: What is the average unit price of all products?
+  value_type: numeric
+- complexity: simple
+  expected_value: 10.0
+  id: products_003
+  section: Product Analysis
+  statement: How many products have been discontinued?
+  value_type: numeric
+- complexity: medium
+  expected_value: Confections
+  id: products_004
+  section: Product Analysis
+  statement: Which category has the highest number of products?
+  value_type: text
+- complexity: medium
+  expected_value: Pavlova, Ltd.
+  id: products_006
+  section: Product Analysis
+  statement: Which supplier provides the most products?
+  value_type: text
+- complexity: complex
+  expected_value: Côte de Blaye
+  id: products_008
+  section: Product Analysis
+  statement: What are the top 3 products by revenue, including their category and
+    supplier?
+  value_type: text
+- complexity: complex
+  expected_value: Beverages
+  id: products_009
+  section: Product Analysis
+  statement: What is the trend of product sales over time, grouped by category?
+  value_type: text
+- complexity: complex
+  expected_value: Chang
+  id: products_010
+  section: Product Analysis
+  statement: Which products are below the reorder level and need to be restocked?
+  value_type: text
+report:
+  subtitle: Categories, performance, lifecycle
+  title: Product Analysis Report

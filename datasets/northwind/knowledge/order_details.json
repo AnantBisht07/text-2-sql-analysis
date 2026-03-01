@@ -1,0 +1,31 @@
+{
+  "table_name": "order_details",
+  "table_description": "Table containing 2,155 rows",
+  "table_columns": [
+    {
+      "name": "order_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "product_id",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "unit_price",
+      "type": "REAL",
+      "description": ""
+    },
+    {
+      "name": "quantity",
+      "type": "SMALLINT",
+      "description": ""
+    },
+    {
+      "name": "discount",
+      "type": "REAL",
+      "description": ""
+    }
+  ]
+}

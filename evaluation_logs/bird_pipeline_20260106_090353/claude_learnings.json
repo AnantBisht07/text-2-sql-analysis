@@ -1,0 +1,57 @@
+[
+  {
+    "question_id": 25,
+    "type": "claude_correction",
+    "learning": "When calculating averages of averages:\n- Prefer using AVG() function directly instead of SUM/COUNT\n- For complex calculations involving multiple tables:\n  1. Start with the main tables and JOIN conditions\n  2. Add WHERE filters for basic conditions\n  3. Use GROUP BY for aggregation level\n  4. Apply HAVING for aggregation filters\n  5. SELECT only needed columns"
+  },
+  {
+    "question_id": 27,
+    "type": "claude_correction",
+    "learning": "**Date Comparison Pattern**\nWhen comparing years in dates:\n1. Don't compare against full date strings if only year matters\n2. Use TO_CHAR(date_column, 'YYYY') to extract year\n3. Compare string years rather than date objects\n\n**Join Selection Pattern**\nWhen joining tables where the secondary table may have missing data:\n1. Use LEFT JOIN if you want to keep all records from primary table\n2. Only use INNER JOIN if you explicitly want to exclude records without matches"
+  },
+  {
+    "question_id": 31,
+    "failure_type": "final_failure",
+    "pattern_name": "select_only_requested_columns",
+    "rule": "If the question asks for a specific calculation or metric, do not include additional identifying columns unless they are explicitly requested or needed for grouping/filtering.",
+    "suggestion": {
+      "type": "pattern",
+      "content": {
+        "name": "Minimal Column Selection",
+        "description": "SELECT only the specific columns mentioned in the question. Additional columns like names or IDs should only be included if:\n1. They are explicitly requested in the question\n2. They are needed for GROUP BY operations\n3. They are required for joining tables\n4. The question implies they are needed for context",
+        "example": {
+          "good": "SELECT calculation FROM table",
+          "bad": "SELECT name, id, calculation FROM table -- when only calculation was requested"
+        }
+      }
+    }
+  },
+  {
+    "question_id": 37,
+    "type": "claude_correction",
+    "learning": "When dealing with calculations that can produce NULLs in ORDER BY clauses:\n\n1. Always specify NULL handling explicitly with `NULLS FIRST` or `NULLS LAST` to ensure consistent sorting behavior across databases\n\n2. Keep queries schema-agnostic unless specifically required - avoid hardcoding schema names\n\n3. For division operations, use CAST/NULLIF pattern to handle potential divide-by-zero scenarios safely"
+  },
+  {
+    "question_id": 36,
+    "failure_type": "final_failure",
+    "pattern_name": "preserve_name_columns",
+    "rule": "Keep name components (first name, last name) as separate columns in result sets unless specifically asked to concatenate them. Add NULLS LAST to ORDER BY clauses when dealing with nullable columns used for sorting.",
+    "suggestion": {
+      "type": "pattern",
+      "content": {
+        "name": "Name Field Handling",
+        "description": "When working with name fields:",
+        "rules": [
+          "Keep first_name and last_name as separate columns by default",
+          "Only concatenate when explicitly asked for a single name string",
+          "Include NULLS LAST in ORDER BY when sorting on nullable columns",
+          "Return all name components when multiple names are possible (e.g., multiple administrators)"
+        ],
+        "example": {
+          "good": "SELECT first_name, last_name FROM users",
+          "avoid": "SELECT first_name || ' ' || last_name as full_name FROM users"
+        }
+      }
+    }
+  }
+]

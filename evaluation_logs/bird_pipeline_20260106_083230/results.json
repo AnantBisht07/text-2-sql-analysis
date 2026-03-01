@@ -1,0 +1,259 @@
+{
+  "started_at": "2026-01-06T08:30:06.311212",
+  "steps": {
+    "knowledge": {
+      "skipped": true
+    },
+    "questions": {
+      "total": 5,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 5,
+      "correct": 0,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "failed",
+          "correct": false,
+          "attempts": 3,
+          "final_sql": null,
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            }
+          ]
+        },
+        {
+          "question_id": 11,
+          "status": "failed",
+          "correct": false,
+          "attempts": 3,
+          "final_sql": null,
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            }
+          ]
+        },
+        {
+          "question_id": 12,
+          "status": "failed",
+          "correct": false,
+          "attempts": 3,
+          "final_sql": null,
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            }
+          ]
+        },
+        {
+          "question_id": 17,
+          "status": "failed",
+          "correct": false,
+          "attempts": 3,
+          "final_sql": null,
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            }
+          ]
+        },
+        {
+          "question_id": 23,
+          "status": "failed",
+          "correct": false,
+          "attempts": 3,
+          "final_sql": null,
+          "attempt_details": [
+            {
+              "attempt": 1,
+              "type": "agent",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            },
+            {
+              "attempt": 2,
+              "type": "agent_retry",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            },
+            {
+              "attempt": 3,
+              "type": "claude_guided",
+              "error": "No endpoints found that support tool use. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.0,
+    "correct": 0,
+    "total": 5
+  },
+  "success": true,
+  "learnings": [
+    {
+      "question_id": 5,
+      "failure_type": "final_failure",
+      "pattern_name": "domain_specific_boolean_mapping",
+      "rule": "When encountering descriptive boolean terms in questions (exclusively, only, purely, etc), check if these map to specific column values in the schema that may use unconventional encodings.",
+      "suggestion": {
+        "type": "column_mapping",
+        "content": {
+          "table": "schools",
+          "column": "Virtual",
+          "mappings": {
+            "F": "exclusively virtual school",
+            "T": "not exclusively virtual school"
+          },
+          "notes": "The Virtual column uses F/T encoding where F=exclusively virtual (contrary to intuition)"
+        }
+      }
+    },
+    {
+      "question_id": 11,
+      "failure_type": "final_failure",
+      "pattern_name": "numerical_column_addition",
+      "rule": "When a question mentions 'total' followed by multiple column names, consider direct column arithmetic (col1 + col2) before using SUM() aggregation",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "trigger_words": [
+            "total",
+            "combined",
+            "overall"
+          ],
+          "analysis_steps": [
+            "1. Check if 'total' refers to summing rows (use SUM())",
+            "2. Check if 'total' refers to adding columns (use col1 + col2)",
+            "3. Look for hints mentioning specific columns to add"
+          ],
+          "example": {
+            "text": "total enrollment = Enrollment (K-12) + Enrollment (Ages 5-17)",
+            "pattern": "col1 + col2 > threshold"
+          }
+        }
+      }
+    },
+    {
+      "question_id": 12,
+      "failure_type": "final_failure",
+      "pattern_name": "rate_calculation_with_nullcheck",
+      "rule": "For rate/ratio calculations: 1) Cast numerator as REAL, 2) Use NULLIF for denominator to prevent div by 0, 3) Join relevant tables before filtering on the calculated rate",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "name": "Safe Rate Calculation Pattern",
+          "template": "CAST(numerator AS REAL) / NULLIF(denominator, 0)",
+          "use_cases": [
+            "Calculating percentages",
+            "Computing ratios between columns",
+            "Deriving rates for filtering"
+          ],
+          "key_points": [
+            "Cast to REAL for decimal results",
+            "Use NULLIF to handle zero denominators",
+            "Calculate rate before applying thresholds",
+            "Join tables first if columns come from different sources"
+          ]
+        }
+      }
+    },
+    {
+      "question_id": 17,
+      "failure_type": "final_failure",
+      "pattern_name": "ranking_with_conditions",
+      "rule": "When asked to rank entities based on scores or metrics:\n1. Start with the required JOINs to get scoring data\n2. Apply filters in WHERE clause\n3. Use RANK() OVER with appropriate ORDER BY direction\n4. Handle NULLs explicitly",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "name": "Ranking Pattern",
+          "trigger_words": [
+            "rank",
+            "order",
+            "top",
+            "best"
+          ],
+          "key_components": [
+            "RANK() OVER (ORDER BY metric DESC/ASC)",
+            "JOIN to get metric data",
+            "WHERE clause for filters",
+            "NULL handling with IS NULL/NOT NULL",
+            "NULLS LAST/FIRST in ORDER BY"
+          ],
+          "example": "SELECT id, metric, RANK() OVER (ORDER BY metric DESC NULLS LAST)\nFROM table1 JOIN table2\nWHERE metric > X AND col IS NOT NULL"
+        }
+      }
+    },
+    {
+      "question_id": 23,
+      "failure_type": "final_failure",
+      "pattern_name": "column_name_arithmetic",
+      "rule": "When column names contain spaces or special characters:\n1. Use double quotes around column names\n2. Arithmetic operations can still be performed normally between quoted column names\n3. Join conditions and WHERE clauses work the same way with quoted columns",
+      "suggestion": {
+        "type": "pattern",
+        "content": {
+          "name": "Column Name Arithmetic",
+          "description": "Columns with spaces/special chars in their names need double quotes for arithmetic:\n- `\"Column A\" - \"Column B\" > 30`\n- `SELECT \"Complex Name\", \"Another Name\"`\n- Quotes only needed around the column name itself, not the full expression",
+          "example": {
+            "good": "WHERE \"Enrollment (K-12)\" - \"Enrollment (Ages 5-17)\" > 30",
+            "bad": "WHERE Enrollment (K-12) - Enrollment (Ages 5-17) > 30",
+            "explanation": "The spaces in column names require double quotes for proper SQL syntax"
+          }
+        }
+      }
+    }
+  ],
+  "completed_at": "2026-01-06T08:32:30.744148"
+}

@@ -1,0 +1,151 @@
+{
+  "table_name": "frpm",
+  "table_description": "The 'frpm' table stores data related to Free and Reduced-Price Meal (FRPM) eligibility and enrollment statistics for schools in California. It includes detailed information about schools, districts, counties, and various meal program metrics for different grade levels and age groups.",
+  "table_columns": [
+    {
+      "name": "cdscode",
+      "type": "TEXT",
+      "description": "Unique identifier code for the school."
+    },
+    {
+      "name": "Academic Year",
+      "type": "TEXT",
+      "description": "The academic year for which the data is recorded."
+    },
+    {
+      "name": "County Code",
+      "type": "TEXT",
+      "description": "Code representing the county where the school is located."
+    },
+    {
+      "name": "District Code",
+      "type": "BIGINT",
+      "description": "Unique identifier code for the school district."
+    },
+    {
+      "name": "School Code",
+      "type": "TEXT",
+      "description": "Unique identifier code for the school."
+    },
+    {
+      "name": "County Name",
+      "type": "TEXT",
+      "description": "Name of the county where the school is located."
+    },
+    {
+      "name": "District Name",
+      "type": "TEXT",
+      "description": "Name of the school district."
+    },
+    {
+      "name": "School Name",
+      "type": "TEXT",
+      "description": "Name of the school."
+    },
+    {
+      "name": "District Type",
+      "type": "TEXT",
+      "description": "Type of the school district (e.g., County Office of Education)."
+    },
+    {
+      "name": "School Type",
+      "type": "TEXT",
+      "description": "Type of the school (e.g., K-12 Schools, High Schools)."
+    },
+    {
+      "name": "Educational Option Type",
+      "type": "TEXT",
+      "description": "Type of educational option provided by the school."
+    },
+    {
+      "name": "NSLP Provision Status",
+      "type": "TEXT",
+      "description": "Status of the National School Lunch Program provision."
+    },
+    {
+      "name": "Charter School (Y/N)",
+      "type": "BIGINT",
+      "description": "Indicates whether the school is a charter school (1 for Yes, 0 for No)."
+    },
+    {
+      "name": "Charter School Number",
+      "type": "TEXT",
+      "description": "Unique identifier number for the charter school."
+    },
+    {
+      "name": "Charter Funding Type",
+      "type": "TEXT",
+      "description": "Type of funding received by the charter school."
+    },
+    {
+      "name": "irc",
+      "type": "BIGINT",
+      "description": "Indicator of whether the school is part of the Independent Reporting Category."
+    },
+    {
+      "name": "Low Grade",
+      "type": "TEXT",
+      "description": "The lowest grade level offered by the school."
+    },
+    {
+      "name": "High Grade",
+      "type": "TEXT",
+      "description": "The highest grade level offered by the school."
+    },
+    {
+      "name": "Enrollment (K-12)",
+      "type": "REAL",
+      "description": "Total enrollment of students in grades K-12."
+    },
+    {
+      "name": "Free Meal Count (K-12)",
+      "type": "REAL",
+      "description": "Number of students eligible for free meals in grades K-12."
+    },
+    {
+      "name": "Percent (%) Eligible Free (K-12)",
+      "type": "REAL",
+      "description": "Percentage of students eligible for free meals in grades K-12."
+    },
+    {
+      "name": "FRPM Count (K-12)",
+      "type": "REAL",
+      "description": "Number of students eligible for FRPM in grades K-12."
+    },
+    {
+      "name": "Percent (%) Eligible FRPM (K-12)",
+      "type": "REAL",
+      "description": "Percentage of students eligible for FRPM in grades K-12."
+    },
+    {
+      "name": "Enrollment (Ages 5-17)",
+      "type": "REAL",
+      "description": "Total enrollment of students aged 5-17."
+    },
+    {
+      "name": "Free Meal Count (Ages 5-17)",
+      "type": "REAL",
+      "description": "Number of students eligible for free meals aged 5-17."
+    },
+    {
+      "name": "Percent (%) Eligible Free (Ages 5-17)",
+      "type": "REAL",
+      "description": "Percentage of students eligible for free meals aged 5-17."
+    },
+    {
+      "name": "FRPM Count (Ages 5-17)",
+      "type": "REAL",
+      "description": "Number of students eligible for FRPM aged 5-17."
+    },
+    {
+      "name": "Percent (%) Eligible FRPM (Ages 5-17)",
+      "type": "REAL",
+      "description": "Percentage of students eligible for FRPM aged 5-17."
+    },
+    {
+      "name": "2013-14 CALPADS Fall 1 Certification Status",
+      "type": "BIGINT",
+      "description": "Certification status for the 2013-14 CALPADS Fall 1 data."
+    }
+  ]
+}

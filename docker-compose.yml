@@ -1,0 +1,201 @@
+version: "3.8"
+
+services:
+  # Doltgres - Version-controlled PostgreSQL-compatible database
+  doltgres:
+    image: dolthub/doltgresql:latest
+    container_name: doltgres
+    environment:
+      DOLT_ROOT_PATH: /var/lib/doltgres
+      DOLTGRES_ROOT_PASSWORD: ${DB_PASSWORD:-password}
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - doltgres_data:/var/lib/doltgres
+    networks:
+      - app-network
+    restart: unless-stopped
+    # Healthcheck disabled - Doltgres doesn't support standard pg_isready
+    # Container accepts connections when logs show "Ready for connections"
+
+  # Redis Cache
+  redis-1:
+    image: redis:7-alpine
+    container_name: redis-1
+    ports:
+      - "${REDIS_PORT:-6380}:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # AgentOS Service (Port 8000)
+  agent-os-1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agent-os-1
+    ports:
+      - "8000:7777"
+    environment:
+      # Database Configuration - Doltgres
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-password}@doltgres:5432/${DB_NAME:-postgres}
+      DB_HOST: doltgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASSWORD:-password}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      DB_NAME: ${DB_NAME:-postgres}
+      DB_DATABASE: ${DB_NAME:-postgres}
+      DB_URL: postgresql+psycopg://${DB_USER:-postgres}:${DB_PASSWORD:-password}@doltgres:5432/${DB_NAME:-postgres}
+
+      # Redis Configuration
+      REDIS_URL: redis://redis-1:6379/0
+      REDIS_HOST: redis-1
+      REDIS_PORT: 6379
+
+      # API Keys
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+      # MCP Integration
+      OA_JWT_SECRET_KEY: ${OA_JWT_SECRET_KEY}
+      MCP_SERVER_URL: ${MCP_SERVER_URL}
+      COMPOSIO_USER_ID: ${COMPOSIO_USER_ID}
+      COMPOSIO_USER_EMAIL: ${COMPOSIO_USER_EMAIL}
+      USE_MOCK_MCP: ${USE_MOCK_MCP:-false}
+
+      # Qdrant Vector Database
+      QDRANT_URL: ${QDRANT_URL}
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+
+      # Google Analytics
+      GA_PROPERTY_ID: ${GA_PROPERTY_ID:-}
+
+      # Circle.so LMS
+      CIRCLE_API_TOKEN: ${CIRCLE_API_TOKEN}
+      CIRCLE_COMMUNITY_URL: ${CIRCLE_COMMUNITY_URL}
+
+      # Authentication
+      OA_WEB_URL: ${OA_WEB_URL}
+      TOKEN_CACHE_TTL: ${TOKEN_CACHE_TTL:-600}
+
+      # New SQL Agent Configuration
+      ENABLE_NEW_SQL_AGENT: ${ENABLE_NEW_SQL_AGENT:-true}
+      INTENT_AGENT_MODEL: ${INTENT_AGENT_MODEL:-deepseek/deepseek-chat}
+      JUDGE_AGENT_MODEL: ${JUDGE_AGENT_MODEL:-openai/gpt-4o-mini}
+      JUDGE_CONFIDENCE_THRESHOLD: ${JUDGE_CONFIDENCE_THRESHOLD:-7.0}
+      MAX_EVALUATION_RETRIES: ${MAX_EVALUATION_RETRIES:-3}
+      ENABLE_RAG_ENHANCEMENT: ${ENABLE_RAG_ENHANCEMENT:-true}
+      SCHEMA_AGENT_MODEL: ${SCHEMA_AGENT_MODEL:-deepseek/deepseek-v3.2}
+      SHOW_EVALUATION_METADATA: ${SHOW_EVALUATION_METADATA:-true}
+
+    depends_on:
+      - doltgres
+      - redis-1
+    networks:
+      - app-network
+    volumes:
+      - .:/app
+      - ./ga_token.json:/app/ga_token.json:ro
+    restart: unless-stopped
+    command: python app/main.py
+
+  # Text-2-SQL App (Port 8001) - Same config as agent-os-1
+  text2sql-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.text2sql
+    container_name: text2sql-app
+    ports:
+      - "8001:8000"
+    environment:
+      # Database Configuration - Doltgres
+      DB_HOST: doltgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASSWORD:-password}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      DB_NAME: ${DB_NAME:-postgres}
+      DB_DATABASE: ${DB_NAME:-postgres}
+      DB_URL: postgresql+psycopg://${DB_USER:-postgres}:${DB_PASSWORD:-password}@doltgres:5432/${DB_NAME:-postgres}
+
+      # Qdrant Vector Database
+      QDRANT_URL: ${QDRANT_URL}
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+
+      # Redis Configuration
+      REDIS_URL: redis://redis-1:6379/0
+      REDIS_HOST: redis-1
+      REDIS_PORT: 6379
+
+      # API Keys
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      PARALLEL_API_KEY: ${PARALLEL_API_KEY:-}
+
+      # MCP Integration
+      OA_JWT_SECRET_KEY: ${OA_JWT_SECRET_KEY}
+      MCP_SERVER_URL: ${MCP_SERVER_URL}
+      COMPOSIO_USER_ID: ${COMPOSIO_USER_ID}
+      COMPOSIO_USER_EMAIL: ${COMPOSIO_USER_EMAIL}
+      USE_MOCK_MCP: ${USE_MOCK_MCP:-false}
+
+      # Authentication
+      OA_WEB_URL: ${OA_WEB_URL}
+      TOKEN_CACHE_TTL: ${TOKEN_CACHE_TTL:-600}
+
+      # Google Analytics
+      GA_PROPERTY_ID: ${GA_PROPERTY_ID:-}
+
+      # Circle.so LMS
+      CIRCLE_API_TOKEN: ${CIRCLE_API_TOKEN}
+      CIRCLE_COMMUNITY_URL: ${CIRCLE_COMMUNITY_URL}
+
+      # Rate Limiting
+      RATE_LIMIT_USER: ${RATE_LIMIT_USER:-100}
+      RATE_LIMIT_PROJECT: ${RATE_LIMIT_PROJECT:-50}
+
+      # Application Settings
+      AGNO_ENV: ${AGNO_ENV:-production}
+      AGNO_DEBUG: ${AGNO_DEBUG:-false}
+      APP_VERSION: 3.0.0
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+      # New SQL Agent Configuration
+      ENABLE_NEW_SQL_AGENT: ${ENABLE_NEW_SQL_AGENT:-true}
+      INTENT_AGENT_MODEL: ${INTENT_AGENT_MODEL:-deepseek/deepseek-chat}
+      JUDGE_AGENT_MODEL: ${JUDGE_AGENT_MODEL:-openai/gpt-4o-mini}
+      JUDGE_CONFIDENCE_THRESHOLD: ${JUDGE_CONFIDENCE_THRESHOLD:-7.0}
+      MAX_EVALUATION_RETRIES: ${MAX_EVALUATION_RETRIES:-3}
+      ENABLE_RAG_ENHANCEMENT: ${ENABLE_RAG_ENHANCEMENT:-true}
+      SCHEMA_AGENT_MODEL: ${SCHEMA_AGENT_MODEL:-deepseek/deepseek-v3.2}
+      SHOW_EVALUATION_METADATA: ${SHOW_EVALUATION_METADATA:-true}
+
+    depends_on:
+      - doltgres
+      - redis-1
+    networks:
+      - app-network
+    volumes:
+      - .:/app
+      - ./ga_token.json:/app/ga_token.json:ro
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  doltgres_data:
+    driver: local
+  redis_data:
+    driver: local

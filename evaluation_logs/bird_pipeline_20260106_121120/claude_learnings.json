@@ -1,0 +1,67 @@
+[
+  {
+    "question_id": 31,
+    "type": "claude_correction",
+    "learning": "When calculating rates/percentages:\n- Use CAST AS REAL for decimal division accuracy\n- Add NULLIF(...,0) to prevent division by zero errors\n- For getting Nth rows, combine ORDER BY with LIMIT and OFFSET\n- Always remember to handle NULL values appropriately (NULLS LAST)\n- Use quotes (\") for column names with spaces"
+  },
+  {
+    "question_id": 32,
+    "type": "claude_correction",
+    "learning": "When calculating rates/percentages:\n1. Always handle division by zero using NULLIF\n2. Cast numeric calculations as REAL/FLOAT for accurate decimal results\n3. Use quotes for column names containing spaces\n4. Consider NULL handling in ORDER BY clauses\n5. Break down complex calculations into clear steps"
+  },
+  {
+    "question_id": 36,
+    "type": "claude_correction",
+    "learning": "When handling questions about 'highest/most/best' with multiple related tables:\n1. Identify the metric being maximized (here: NumGE1500)\n2. Determine which tables have the required data (scores + admin info)\n3. Join tables using proper keys (cds = CDSCode)\n4. Use ORDER BY DESC + LIMIT 1 pattern to get the maximum\n5. Include all requested fields, even optional ones (all admin names)"
+  },
+  {
+    "question_id": 45,
+    "type": "claude_correction",
+    "learning": "When asked about school performance metrics (like test scores) with administrator information:\n1. Join the schools table (containing admin info) with the relevant metrics table\n2. Use administrator name fields (AdmFName1, AdmLName1) for filtering\n3. Match schools using the CDSCode as the joining key\n4. Select the specific metric column needed from the scores table"
+  },
+  {
+    "question_id": 46,
+    "type": "claude_correction",
+    "learning": "When questions ask for 'highest', 'top', 'best' etc.:\n1. Always include LIMIT 1 unless explicitly asked for multiple results\n2. Focus SELECT on just the attributes asked for in the question\n3. Match output columns exactly to what's being asked - here only school name was needed"
+  },
+  {
+    "question_id": 48,
+    "type": "claude_correction",
+    "learning": "**Key Pattern: Filtering Consistency in Ratios**\nWhen calculating ratios between two filtered counts:\n1. Global filters (like location/status) should be in the WHERE clause to apply to both numerator and denominator\n2. Only put distinguishing conditions (like type comparisons) in the CASE statements\n3. Match data types in comparisons (use proper casting if needed)"
+  },
+  {
+    "question_id": 72,
+    "type": "claude_correction",
+    "learning": "When querying for a **specific school's data**:\n1. Don't use aggregations (SUM, COUNT) unless explicitly asked to total multiple schools\n2. Always include proper filters to identify the exact school:\n   - Location (City)\n   - School type (EdOpsCode) \n   - Time period (Academic Year)\n3. JOIN enrollment data (frpm) with school details (schools) using CDSCode as the key"
+  },
+  {
+    "question_id": 79,
+    "type": "claude_correction",
+    "learning": {
+      "pattern": "Handling Virtual/Physical Questions",
+      "rule": "When questions ask about 'virtual' vs 'physical' buildings/locations:\n- Map 'no physical building' to `Virtual = 'F'` in the schools table\n- For county comparisons, use explicit county names in WHERE clause with OR\n- Remember to GROUP BY county when counting schools\n- Use ORDER BY COUNT() DESC to find highest count",
+      "key_elements": [
+        "Map concept terms to database fields (physical building \u2192 Virtual)",
+        "Use explicit value comparisons (Virtual = 'F')",
+        "Compare specific counties using OR conditions",
+        "GROUP BY for aggregation",
+        "ORDER BY with DESC for highest count"
+      ]
+    }
+  },
+  {
+    "question_id": 82,
+    "type": "claude_correction",
+    "learning": "When working with grade span/level columns:\n- Double check exact column names, especially similar variations (gsserved vs GSoffered)\n- Always handle NULL values explicitly in ORDER BY when dealing with numerical columns\n- Common pattern: Grade span columns often use naming pattern 'GS' + descriptor (offered, served, etc)"
+  },
+  {
+    "question_id": 85,
+    "type": "claude_correction",
+    "learning": "**When working with percentages:**\n1. Don't assume pre-calculated percentage columns exist - be prepared to calculate them from raw counts\n2. Include NULLIF() for division to handle zero denominators\n3. Use CAST when doing decimal calculations to ensure proper precision\n\n**For data validation:**\nDon't add unnecessary OR conditions without confirming they're needed - stick to the minimal conditions that satisfy the requirements"
+  },
+  {
+    "question_id": 87,
+    "type": "claude_correction",
+    "learning": "**Key Pattern: Schema Understanding and Proper JOINs**\n\nWhen writing queries that access school data:\n1. Check if data spans multiple tables (schools + frpm)\n2. Verify exact field names (AdmEmail1 vs admemail1)\n3. Understand geographical hierarchies (city vs district)\n4. Cast string fields to proper types when comparing (::integer)\n5. Use EXTRACT for year-level date comparisons instead of full dates\n\nThis pattern appears frequently in educational data queries where information is split across related tables and requires careful attention to data types and hierarchical relationships."
+  }
+]

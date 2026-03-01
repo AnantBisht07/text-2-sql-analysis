@@ -1,0 +1,48 @@
+{
+  "started_at": "2025-12-31T10:34:35.970567",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 3,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 3,
+      "correct": 1,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 11,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT CDSCode, \n       COALESCE(\"Enrollment (K-12)\", 0) + COALESCE(\"Enrollment (Ages 5-17)\", 0) AS total_enrollment\nFROM bird_california_schools.frpm\nWHERE COALESCE(\"Enrollment (K-12)\", 0) + COALESCE",
+          "pred_time_ms": 5.11932373046875,
+          "gold_time_ms": 60.28938293457031
+        },
+        {
+          "question_id": 12,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT MAX(free_rate) AS highest_eligible_free_rate\nFROM (\n    SELECT \n        sat.cds,\n        sat.sname,\n        sat.rtype,\n        CAST(sat.numge1500 AS DECIMAL) / NULLIF(sat.numtsttakr, 0) AS exce",
+          "pred_time_ms": 5.20777702331543,
+          "gold_time_ms": 3.760814666748047
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.3333333333333333,
+    "correct": 1,
+    "total": 3
+  },
+  "success": true,
+  "completed_at": "2025-12-31T10:37:32.977692"
+}

@@ -1,0 +1,64 @@
+{
+  "started_at": "2026-01-05T08:23:47.768465",
+  "steps": {
+    "knowledge": {
+      "success": true,
+      "message": "Knowledge loaded via agno Knowledge API"
+    },
+    "questions": {
+      "total": 5,
+      "loaded": true
+    },
+    "evaluation": {
+      "success": true,
+      "questions_processed": 5,
+      "correct": 2,
+      "details": [
+        {
+          "question_id": 5,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT COUNT(*) as count_of_schools\nFROM bird_california_schools.schools s\nJOIN bird_california_schools.satscores sat ON s.cdscode = sat.cds\nWHERE sat.avgscrmath > 400 AND s.virtual = 'F'",
+          "pred_time_ms": 7.498979568481445,
+          "gold_time_ms": 7.9803466796875
+        },
+        {
+          "question_id": 11,
+          "status": "executed",
+          "correct": true,
+          "predicted_sql": "SELECT cdscode AS school_code\nFROM bird_california_schools.frpm\nWHERE (\"Enrollment (K-12)\" + \"Enrollment (Ages 5-17)\") > 500",
+          "pred_time_ms": 10.222673416137695,
+          "gold_time_ms": 54.89158630371094
+        },
+        {
+          "question_id": 12,
+          "status": "no_sql",
+          "correct": false
+        },
+        {
+          "question_id": 17,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT s.sname, s.avgscrwrite, sc.charternum,\n       RANK() OVER (ORDER BY s.avgscrwrite DESC) as ranking\nFROM bird_california_schools.satscores s\nLEFT JOIN bird_california_schools.schools sc ON s.cds = sc.cdscode\nWHERE s.avgscrwrite > 499 AND sc.charternum IS NOT NULL\nORDER BY ranking",
+          "pred_time_ms": 5.842924118041992,
+          "gold_time_ms": 5.956172943115234
+        },
+        {
+          "question_id": 23,
+          "status": "executed",
+          "correct": false,
+          "predicted_sql": "SELECT DISTINCT f.\"School Name\" AS school_name, \n       CONCAT(sc.street, ', ', sc.city, ', ', sc.state, ' ', sc.zip) AS full_street_address,\n       f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\" AS enrollment_difference\nFROM bird_california_schools.frpm f\nJOIN bird_california_schools.schools sc ON f.cdscode = sc.cdscode\nWHERE (f.\"Enrollment (K-12)\" - f.\"Enrollment (Ages 5-17)\") > 30",
+          "pred_time_ms": 46.6766357421875,
+          "gold_time_ms": 48.03752899169922
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "execution_accuracy": 0.4,
+    "correct": 2,
+    "total": 5
+  },
+  "success": true,
+  "completed_at": "2026-01-05T08:29:49.507376"
+}

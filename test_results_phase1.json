@@ -1,0 +1,172 @@
+[
+  {
+    "test": "Env var: DB_URL",
+    "status": "PASS",
+    "message": "postgresql+psycopg:/...",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:01.785069"
+  },
+  {
+    "test": "Env var: REDIS_URL",
+    "status": "PASS",
+    "message": "redis://localhost:6380/0",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:01.785069"
+  },
+  {
+    "test": "Env var: OA_WEB_URL",
+    "status": "PASS",
+    "message": "https://web.openanalyst.com",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:01.786610"
+  },
+  {
+    "test": "Env var: MCP_SERVER_URL",
+    "status": "PASS",
+    "message": "https://api.openanalyst.com/integrations",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:01.786610"
+  },
+  {
+    "test": "Redis Connection",
+    "status": "PASS",
+    "message": "Connected successfully",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.006649"
+  },
+  {
+    "test": "Redis Info",
+    "status": "PASS",
+    "message": "",
+    "details": {
+      "version": "7.4.7",
+      "mode": "standalone"
+    },
+    "timestamp": "2026-01-27T17:10:03.009021"
+  },
+  {
+    "test": "Database Connection",
+    "status": "PASS",
+    "message": "PostgreSQL PostgreSQL 18.1 (Debian 18.1-1.pgdg12+2) on x86_64",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.568007"
+  },
+  {
+    "test": "Migration Applied",
+    "status": "PASS",
+    "message": "Projects table exists",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.571287"
+  },
+  {
+    "test": "Cache Set",
+    "status": "PASS",
+    "message": "Token cached successfully",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.584514"
+  },
+  {
+    "test": "Cache Get",
+    "status": "PASS",
+    "message": "Retrieved correct data from cache",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.586875"
+  },
+  {
+    "test": "Cache Delete",
+    "status": "PASS",
+    "message": "Token deleted successfully",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.590879"
+  },
+  {
+    "test": "Cache Stats",
+    "status": "PASS",
+    "message": "",
+    "details": {
+      "status": "connected",
+      "total_keys": 0,
+      "keyspace_hits": 2,
+      "keyspace_misses": 2,
+      "hit_rate": 50.0
+    },
+    "timestamp": "2026-01-27T17:10:03.592987"
+  },
+  {
+    "test": "Create Project",
+    "status": "PASS",
+    "message": "Project ID: 2",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.751645"
+  },
+  {
+    "test": "Is New Project",
+    "status": "PASS",
+    "message": "New: True",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.751645"
+  },
+  {
+    "test": "Set Tenant Context",
+    "status": "PASS",
+    "message": "Context set successfully",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.753763"
+  },
+  {
+    "test": "Verify Context",
+    "status": "PASS",
+    "message": "Current project: test_project_1769514003",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.755186"
+  },
+  {
+    "test": "Project Access",
+    "status": "PASS",
+    "message": "User has access",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:03.756685"
+  },
+  {
+    "test": "ComposeIO Init",
+    "status": "PASS",
+    "message": "Toolkit initialized with access_token",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:04.032723"
+  },
+  {
+    "test": "Access Token in Headers",
+    "status": "PASS",
+    "message": "Token passed correctly",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:04.033767"
+  },
+  {
+    "test": "Auth Source Header",
+    "status": "PASS",
+    "message": "x-auth-source header present",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:04.034273"
+  },
+  {
+    "test": "VirtualSQLTools Init",
+    "status": "PASS",
+    "message": "Tools initialized with access_token",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:04.044676"
+  },
+  {
+    "test": "Virtual SQL Tools",
+    "status": "FAIL",
+    "message": "'VirtualQueryExecutor' object has no attribute 'compose_toolkit'",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:04.045695"
+  },
+  {
+    "test": "Agent Creation",
+    "status": "FAIL",
+    "message": "'MockDataset' object has no attribute 'get'",
+    "details": null,
+    "timestamp": "2026-01-27T17:10:05.428719"
+  }
+]
